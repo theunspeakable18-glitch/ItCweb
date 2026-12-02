@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xlfwdposfgtphyqyduei.supabase.co; media-src 'self'; font-src 'self' data:; connect-src 'self' https://xlfwdposfgtphyqyduei.supabase.co wss://xlfwdposfgtphyqyduei.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'">
     <title>Home</title>
     <link rel="stylesheet" href="istyles.css">
     <link rel="stylesheet" href="schedule-page-styles.css">
@@ -11,6 +12,7 @@
 
     <script src="app.js"></script>
     <script src="security.js"></script>
+    <script src="guard.js"></script>
     <script src="home.js" defer></script>
     <script src="booking.js" defer></script>
 
@@ -39,6 +41,9 @@
         </div>
     </nav>
 
+    <!-- Announcement from the admin (hidden until there is one) -->
+    <div class="notice" id="notice" hidden></div>
+
     <!-- Dashboard -->
     <section class="dash">
         <div class="dash__container">
@@ -54,7 +59,7 @@
                             <a href="#games" class="button1">Choose a game</a>
                         </div>
                     </div>
-                    <img src="images/pic.svg" alt="pic" class="dash__img">
+                    <img src="images/pic.svg" alt="pic" class="dash__img" id="bannerImage">
                 </div>
 
                 <div class="dash__stats">
@@ -132,9 +137,9 @@
 
                 <!-- Middle: contact info -->
                 <ul class="frth__menu">
-                    <li class="frth__itms">gitgudemail@gmail.com</li>
-                    <li class="frth__itms">Quezon City, Metro Manila</li>
-                    <li class="frth__itms">+63 969 157 6832</li>
+                    <li class="frth__itms" id="footEmail">gitgudemail@gmail.com</li>
+                    <li class="frth__itms" id="footAddress">Quezon City, Metro Manila</li>
+                    <li class="frth__itms" id="footPhone">+63 969 157 6832</li>
                 </ul>
 
                 <!-- Right: social icons -->

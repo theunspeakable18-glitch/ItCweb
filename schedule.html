@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xlfwdposfgtphyqyduei.supabase.co; media-src 'self'; font-src 'self' data:; connect-src 'self' https://xlfwdposfgtphyqyduei.supabase.co wss://xlfwdposfgtphyqyduei.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'">
     <title>Schedule</title>
     <link rel="stylesheet" href="istyles.css">
     <link rel="stylesheet" href="schedule-page-styles.css">
@@ -13,12 +14,7 @@
     <script src="security.js"></script>
     <script src="booking.js" defer></script>
     <script src="myschedule.js" defer></script>
-    <script>
-        // only logged-in users can see this page
-        if (window.Security && Security.requireLogin) {
-            Security.requireLogin("schedule.html");
-        }
-    </script>
+    <script src="guard.js"></script>
 
     <nav class="navbar">
         <div class="navbar__container">

@@ -3,14 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xlfwdposfgtphyqyduei.supabase.co; media-src 'self'; font-src 'self' data:; connect-src 'self' https://xlfwdposfgtphyqyduei.supabase.co wss://xlfwdposfgtphyqyduei.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'">
     <title>Admin</title>
     <link rel="stylesheet" href="istyles.css">
     <link rel="stylesheet" href="schedule-page-styles.css">
     <link rel="stylesheet" href="admin-styles.css">
-    <script>
-        // hide the page until we know the visitor is an admin
-        document.documentElement.style.visibility = "hidden";
-    </script>
+    <script src="hide-page.js"></script>
 </head>
 <body>
 
@@ -53,25 +51,98 @@
 
         <div class="admin__container">
 
-            <!-- Coach prices -->
-            <div class="admin__card dash__card">
-                <h2>Coach prices</h2>
-                <p class="admin__note">Price per session, in pesos. These replace the default prices in booking.js.</p>
-                <div id="priceList"></div>
+            <div class="admin__tabs">
+                <button type="button" class="admin__tab active" data-panel="panelOverview">Overview</button>
+                <button type="button" class="admin__tab" data-panel="panelBookings">Bookings</button>
+                <button type="button" class="admin__tab" data-panel="panelUsers">Users</button>
+                <button type="button" class="admin__tab" data-panel="panelCoaches">Coaches</button>
+                <button type="button" class="admin__tab" data-panel="panelSite">Site</button>
+            </div>
+
+            <!-- Overview -->
+            <div class="admin__panel dash__card" id="panelOverview">
+                <h2>Overview</h2>
+                <p class="admin__note">A quick look at the whole site.</p>
+                <div class="admin__stats">
+                    <div class="admin__stat"><small>Users</small><b id="statUsers">0</b></div>
+                    <div class="admin__stat"><small>Bookings</small><b id="statBookings">0</b></div>
+                    <div class="admin__stat"><small>Upcoming</small><b id="statUpcoming">0</b></div>
+                    <div class="admin__stat"><small>Total booked value</small><b id="statValue">0</b></div>
+                </div>
+                <p class="admin__note">Booked value adds up each booking at its coach's current price. No payments are taken, so it is an estimate.</p>
+                <p class="admin__message" id="overviewMessage"></p>
+            </div>
+
+            <!-- Bookings -->
+            <div class="admin__panel dash__card" id="panelBookings" hidden>
+                <h2>Bookings</h2>
+                <p class="admin__note">Every booking on the site. You can cancel sessions that have not started yet.</p>
+                <div class="admin__toolbar">
+                    <select class="admin__select" id="bookingFilter">
+                        <option value="upcoming">Upcoming</option>
+                        <option value="past">Past</option>
+                        <option value="all">All</option>
+                    </select>
+                    <span class="admin__message" id="bookingMessage"></span>
+                </div>
+                <div id="bookingList"></div>
+            </div>
+
+            <!-- Users -->
+            <div class="admin__panel dash__card" id="panelUsers" hidden>
+                <h2>Users</h2>
+                <p class="admin__note">Everyone who signed up. You can make someone an admin or take it away, but never change your own role.</p>
+                <div class="admin__toolbar">
+                    <input type="text" class="admin__input" id="userSearch" placeholder="Search" aria-label="Search users">
+                    <span class="admin__message" id="userMessage"></span>
+                </div>
+                <div id="userList"></div>
+            </div>
+
+            <!-- Coaches -->
+            <div class="admin__panel dash__card" id="panelCoaches" hidden>
+                <h2>Coaches</h2>
+                <p class="admin__note">Price per session, in pesos. Untick "Taking bookings" to hide a coach, for example while they are away. Sessions already booked stay.</p>
+                <div id="coachList"></div>
                 <div class="admin__actions">
-                    <button type="button" class="booking__btn" id="savePrices">Save prices</button>
+                    <button type="button" class="booking__btn" id="savePrices">Save coaches</button>
                     <span class="admin__message" id="priceMessage"></span>
                 </div>
             </div>
 
-            <!-- Home page text -->
-            <div class="admin__card dash__card">
-                <h2>Home page text</h2>
-                <p class="admin__note">The line under "Welcome back" on the home page (up to 300 characters).</p>
+            <!-- Site -->
+            <div class="admin__panel dash__card" id="panelSite" hidden>
+                <h2>Site</h2>
+                <p class="admin__note">Text and picture on the home page. Leave a box empty to go back to the default.</p>
+
+                <label class="admin__label" for="announcementInput">Announcement bar (shows at the top of the home page)</label>
+                <input type="text" class="admin__text" id="announcementInput" maxlength="300" placeholder="For example: Coaches are away this Friday">
+
+                <label class="admin__label" for="bannerInput">Line under "Welcome back"</label>
                 <textarea class="admin__text" id="bannerInput" maxlength="300"></textarea>
+
+                <label class="admin__label" for="emailInput">Contact email</label>
+                <input type="text" class="admin__text" id="emailInput" maxlength="300" placeholder="gitgudemail@gmail.com">
+
+                <label class="admin__label" for="phoneInput">Contact phone</label>
+                <input type="text" class="admin__text" id="phoneInput" maxlength="300" placeholder="+63 969 157 6832">
+
+                <label class="admin__label" for="addressInput">Contact address</label>
+                <input type="text" class="admin__text" id="addressInput" maxlength="300" placeholder="Quezon City, Metro Manila">
+
                 <div class="admin__actions">
-                    <button type="button" class="booking__btn" id="saveBanner">Save text</button>
-                    <span class="admin__message" id="bannerMessage"></span>
+                    <button type="button" class="booking__btn" id="saveSite">Save text</button>
+                    <span class="admin__message" id="siteMessage"></span>
+                </div>
+
+                <h3>Home page picture</h3>
+                <p class="admin__note">PNG, JPG or WEBP, up to 2 MB.</p>
+                <img class="admin__preview" id="imagePreview" src="images/pic.svg" alt="Current home page picture">
+                <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp">
+                <div class="admin__actions">
+                    <button type="button" class="booking__btn" id="uploadImage">Upload picture</button>
+                    <button type="button" class="admin__action" id="resetImage">Use the default picture</button>
+                    <span class="admin__message" id="imageMessage"></span>
                 </div>
             </div>
 

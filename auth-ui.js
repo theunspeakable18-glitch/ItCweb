@@ -2,6 +2,11 @@
 // (wrapped in a function so its names never clash with the page scripts)
 (function () {
 
+    // do not let other websites show this page inside a frame
+    if (window.top !== window.self) {
+        document.documentElement.style.display = "none";
+    }
+
     // ----- Show / Hide buttons next to password boxes -----
     document.querySelectorAll(".auth__eye").forEach(function (button) {
         button.addEventListener("click", function () {
