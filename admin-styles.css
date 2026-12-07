@@ -1,0 +1,318 @@
+/* ==========================================================================
+   ADMIN PAGE
+   Save this file next to your pages. admin.html links to it.
+   It reuses .dash, .dash__card and .plan__top from your other styles.
+   ========================================================================== */
+
+.admin__container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 30px 40px;
+}
+
+/* tabs */
+.admin__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.admin__tab {
+    padding: 10px 20px;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background-color: #1c1c1c;
+    color: #b9b9b9;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.admin__tab:hover {
+    color: #ffffff;
+    border-color: #555555;
+}
+
+.admin__tab.active {
+    color: #ffffff;
+    border-color: #ff8177;
+}
+
+.admin__tab:focus-visible,
+.admin__action:focus-visible,
+.admin__danger:focus-visible {
+    outline: 2px solid #ff8177;
+    outline-offset: 2px;
+}
+
+.admin__panel[hidden] {
+    display: none;
+}
+
+.admin__panel h2 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.admin__panel h3 {
+    font-size: 1rem;
+    margin: 24px 0 6px;
+}
+
+.admin__note {
+    color: #b9b9b9;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+/* overview boxes */
+.admin__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.admin__stat {
+    padding: 16px;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    background-color: #1d1d1d;
+}
+
+.admin__stat small {
+    display: block;
+    color: #b9b9b9;
+}
+
+.admin__stat b {
+    display: block;
+    margin-top: 4px;
+    font-size: 1.5rem;
+}
+
+/* lists of bookings and users */
+.admin__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background-color: #1d1d1d;
+}
+
+.admin__item small {
+    display: block;
+    color: #b9b9b9;
+}
+
+.admin__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+/* coach rows */
+.admin__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.admin__controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.admin__check {
+    color: #b9b9b9;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* inputs */
+.admin__input,
+.admin__select,
+.admin__text {
+    padding: 10px 14px;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background-color: #161616;
+    color: #ffffff;
+    font-size: 1rem;
+    caret-color: auto;
+}
+
+.admin__input {
+    width: 110px;
+}
+
+.admin__select {
+    width: auto;
+}
+
+.admin__text {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    font-family: inherit;
+}
+
+textarea.admin__text {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.admin__label {
+    display: block;
+    margin: 14px 0 6px;
+    color: #b9b9b9;
+}
+
+/* buttons */
+.admin__action,
+.admin__danger {
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.admin__action {
+    border: 1px solid #ff8177;
+    color: #ff8177;
+}
+
+.admin__danger {
+    border: 1px solid #c32323;
+    color: #ff7b7b;
+}
+
+.admin__action:hover,
+.admin__danger:hover {
+    background-color: #2a2a2a;
+}
+
+.admin__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.admin__message {
+    color: #b9b9b9;
+}
+
+/* picture */
+.admin__preview {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    margin: 10px 0;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    background-color: #161616;
+}
+
+/* editing a row, button groups and the add-booking form */
+.admin__item {
+    flex-wrap: wrap;
+}
+
+.admin__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin__money {
+    text-align: right;
+}
+
+.admin__money b {
+    display: block;
+}
+
+.admin__muted {
+    color: #b9b9b9;
+}
+
+.admin__item .admin__bad {
+    color: #ff7b7b;
+}
+
+.admin__editor {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #2a2a2a;
+}
+
+.admin__wide {
+    width: 170px;
+}
+
+.admin__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+@media (max-width: 700px) {
+    .admin__stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin__container {
+        padding: 16px 16px 32px;
+    }
+
+    .admin__row,
+    .admin__item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin__controls {
+        flex-wrap: wrap;
+    }
+
+    .admin__input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin__wide,
+    .admin__form select,
+    .admin__editor select {
+        width: 100%;
+    }
+
+    .admin__money {
+        text-align: left;
+    }
+}

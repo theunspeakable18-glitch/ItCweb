@@ -71,8 +71,9 @@ function showSchedule(upcoming) {
     });
 }
 
-// the transactions card: your latest bookings, with the coach's price
-function showTransactions(all, now) {
+// the transactions card, drawn from the old way (your bookings and today's prices)
+// This is only used if the transactions table does not exist yet.
+function showTransactionsFromBookings(all, now) {
     var txList = document.getElementById("txList");
     var txEmpty = document.getElementById("txEmpty");
 
@@ -110,6 +111,58 @@ function showTransactions(all, now) {
     });
 }
 
+// the transactions card: your latest transactions, with the price you were charged
+function showTransactions(all, now) {
+    Security.client.from("transactions").select("*").order("created_at", { ascending: false }).limit(5).then(function (result) {
+        if (result.error) {
+            showTransactionsFromBookings(all, now);
+            return;
+        }
+
+        var txList = document.getElementById("txList");
+        var txEmpty = document.getElementById("txEmpty");
+
+        txList.innerHTML = "";
+        txEmpty.hidden = result.data.length > 0;
+
+        result.data.forEach(function (t) {
+            var row = document.createElement("div");
+            row.className = "dash__txrow";
+
+            var left = document.createElement("div");
+            var title = document.createElement("b");
+            var info = document.createElement("small");
+            title.textContent = (gameInfo[t.game] ? gameInfo[t.game].name : t.game) + ": " + t.skill + " with " + trainerLabel(t.trainer_id);
+            info.textContent = formatDate(t.session_date) + " at " + formatTime(t.session_hour);
+            left.appendChild(title);
+            left.appendChild(info);
+
+            var right = document.createElement("div");
+            var amount = document.createElement("b");
+            var status = document.createElement("small");
+            right.className = "dash__txright";
+            amount.textContent = formatPrice(t.amount);
+
+            if (t.status === "cancelled") {
+                status.textContent = "Cancelled";
+                status.className = "cancelled";
+            } else if (t.status === "refunded") {
+                status.textContent = "Refunded";
+            } else {
+                var parts = t.session_date.split("-").map(Number);
+                var start = new Date(parts[0], parts[1] - 1, parts[2], t.session_hour);
+                status.textContent = start > now ? "Confirmed" : "Completed";
+            }
+
+            right.appendChild(amount);
+            right.appendChild(status);
+            row.appendChild(left);
+            row.appendChild(right);
+            txList.appendChild(row);
+        });
+    });
+}
+
 // load your bookings, then fill in the page
 function showHome() {
     loadBookings().then(function (all) {
@@ -130,11 +183,37 @@ function showHome() {
 
 ready.then(showHome);
 
-// the home page text (editable by the admin) and the Admin link (only shown to admins)
+// the site settings (editable by the admin) and the Admin link (only shown to admins)
 function showAdminThings() {
-    Security.client.from("site_settings").select("value").eq("key", "home_banner").maybeSingle().then(function (result) {
-        var box = document.getElementById("bannerText");
-        if (box && result.data && result.data.value) box.textContent = result.data.value;
+    // text, announcement, contact details and picture that the admin set
+    Security.client.from("site_settings").select("key, value").then(function (result) {
+        if (!result.data) return;
+
+        var settings = {};
+        result.data.forEach(function (row) { settings[row.key] = row.value; });
+
+        function fill(id, text) {
+            var box = document.getElementById(id);
+            if (box && text) box.textContent = text;
+        }
+
+        fill("bannerText", settings.home_banner);
+        fill("footEmail", settings.contact_email);
+        fill("footAddress", settings.contact_address);
+        fill("footPhone", settings.contact_phone);
+
+        var notice = document.getElementById("notice");
+        if (notice && settings.announcement) {
+            notice.textContent = settings.announcement;
+            notice.hidden = false;
+        }
+
+        // only use a picture that is stored in our own Supabase project
+        var image = document.getElementById("bannerImage");
+        if (image && settings.home_image && typeof SUPABASE_URL !== "undefined" &&
+            settings.home_image.indexOf(SUPABASE_URL) === 0) {
+            image.src = settings.home_image;
+        }
     });
 
     Security.client.rpc("is_admin").then(function (result) {

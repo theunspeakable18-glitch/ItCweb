@@ -16,6 +16,7 @@
     <script src="security.js"></script>
     <script src="booking.js" defer></script>
     <script src="admin.js" defer></script>
+    <script src="admin-money.js" defer></script>
 
     <nav class="navbar">
         <div class="navbar__container">
@@ -53,6 +54,7 @@
 
             <div class="admin__tabs">
                 <button type="button" class="admin__tab active" data-panel="panelOverview">Overview</button>
+                <button type="button" class="admin__tab" data-panel="panelTransactions">Transactions</button>
                 <button type="button" class="admin__tab" data-panel="panelBookings">Bookings</button>
                 <button type="button" class="admin__tab" data-panel="panelUsers">Users</button>
                 <button type="button" class="admin__tab" data-panel="panelCoaches">Coaches</button>
@@ -67,16 +69,53 @@
                     <div class="admin__stat"><small>Users</small><b id="statUsers">0</b></div>
                     <div class="admin__stat"><small>Bookings</small><b id="statBookings">0</b></div>
                     <div class="admin__stat"><small>Upcoming</small><b id="statUpcoming">0</b></div>
-                    <div class="admin__stat"><small>Total booked value</small><b id="statValue">0</b></div>
+                    <div class="admin__stat"><small>Total value</small><b id="statValue">0</b></div>
                 </div>
-                <p class="admin__note">Booked value adds up each booking at its coach's current price. No payments are taken, so it is an estimate.</p>
+                <p class="admin__note">Total value adds up the confirmed transactions. No real payments are taken, so these are records only.</p>
                 <p class="admin__message" id="overviewMessage"></p>
+
+                <h3>Recent admin activity</h3>
+                <p class="admin__note">The last 30 changes made by admins.</p>
+                <div id="logList"></div>
+            </div>
+
+            <!-- Transactions -->
+            <div class="admin__panel dash__card" id="panelTransactions" hidden>
+                <h2>Transactions</h2>
+                <p class="admin__note">Every booking is recorded here with the price it had at the time, even after it is cancelled. You can correct an amount or mark a transaction as refunded.</p>
+                <div class="admin__toolbar">
+                    <select class="admin__select" id="txFilter" aria-label="Show">
+                        <option value="all">All</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="cancelled">Cancelled</option>
+                        <option value="refunded">Refunded</option>
+                    </select>
+                    <input type="text" class="admin__input admin__wide" id="txSearch" placeholder="Search" aria-label="Search transactions">
+                    <button type="button" class="admin__action" id="txCsv">Download CSV</button>
+                    <span class="admin__message" id="txMessage"></span>
+                </div>
+                <p class="admin__note" id="txSummary"></p>
+                <div id="txList"></div>
             </div>
 
             <!-- Bookings -->
             <div class="admin__panel dash__card" id="panelBookings" hidden>
                 <h2>Bookings</h2>
-                <p class="admin__note">Every booking on the site. You can cancel sessions that have not started yet.</p>
+                <p class="admin__note">Every booking on the site. You can move or cancel sessions that have not started yet.</p>
+                <h3>Add a booking</h3>
+                <p class="admin__note">Book a session for someone, for example a walk-in. The normal booking rules still apply.</p>
+                <div class="admin__form">
+                    <select class="admin__select" id="addUser" aria-label="User"></select>
+                    <select class="admin__select" id="addGame" aria-label="Game"></select>
+                    <select class="admin__select" id="addSkill" aria-label="Skill"></select>
+                    <select class="admin__select" id="addCoach" aria-label="Coach"></select>
+                    <input type="date" class="admin__input admin__wide" id="addDate" aria-label="Date">
+                    <select class="admin__select" id="addHour" aria-label="Time"></select>
+                    <button type="button" class="booking__btn" id="addBooking">Add booking</button>
+                </div>
+                <p class="admin__message" id="addMessage"></p>
+
+                <h3>All bookings</h3>
                 <div class="admin__toolbar">
                     <select class="admin__select" id="bookingFilter">
                         <option value="upcoming">Upcoming</option>
