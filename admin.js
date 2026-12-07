@@ -246,8 +246,12 @@ function showCoaches() {
                 price.step = "10";
                 price.value = t.price;
 
+                var priceField = el("label", "admin__field");
+                priceField.appendChild(el("span", "", "Price (pesos)"));
+                priceField.appendChild(price);
+
                 controls.appendChild(check);
-                controls.appendChild(price);
+                controls.appendChild(priceField);
                 row.appendChild(controls);
                 coachList.appendChild(row);
 
@@ -390,8 +394,10 @@ function loadLists() {
     ]).then(function (results) {
         var failed = results[0].error || results[1].error;
         if (failed) {
-            document.getElementById("overviewMessage").textContent =
-                "Could not load the lists: " + failed.message + " (did you run admin-setup-2.sql?)";
+            var problem = "Could not load the lists: " + failed.message + " (did you run admin-setup-2.sql?)";
+            document.getElementById("overviewMessage").textContent = problem;
+            bookingMessage.textContent = problem;
+            userMessage.textContent = problem;
             return;
         }
 

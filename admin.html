@@ -84,13 +84,15 @@
                 <h2>Transactions</h2>
                 <p class="admin__note">Every booking is recorded here with the price it had at the time, even after it is cancelled. You can correct an amount or mark a transaction as refunded.</p>
                 <div class="admin__toolbar">
-                    <select class="admin__select" id="txFilter" aria-label="Show">
-                        <option value="all">All</option>
-                        <option value="confirmed">Confirmed</option>
-                        <option value="cancelled">Cancelled</option>
-                        <option value="refunded">Refunded</option>
-                    </select>
-                    <input type="text" class="admin__input admin__wide" id="txSearch" placeholder="Search" aria-label="Search transactions">
+                    <label class="admin__field"><span>Show</span>
+                        <select class="admin__select" id="txFilter">
+                            <option value="all">All</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="refunded">Refunded</option>
+                        </select></label>
+                    <label class="admin__field"><span>Search by user, coach or game</span>
+                        <input type="text" class="admin__input admin__wide" id="txSearch" placeholder="Type to search"></label>
                     <button type="button" class="admin__action" id="txCsv">Download CSV</button>
                     <span class="admin__message" id="txMessage"></span>
                 </div>
@@ -105,23 +107,30 @@
                 <h3>Add a booking</h3>
                 <p class="admin__note">Book a session for someone, for example a walk-in. The normal booking rules still apply.</p>
                 <div class="admin__form">
-                    <select class="admin__select" id="addUser" aria-label="User"></select>
-                    <select class="admin__select" id="addGame" aria-label="Game"></select>
-                    <select class="admin__select" id="addSkill" aria-label="Skill"></select>
-                    <select class="admin__select" id="addCoach" aria-label="Coach"></select>
-                    <input type="date" class="admin__input admin__wide" id="addDate" aria-label="Date">
-                    <select class="admin__select" id="addHour" aria-label="Time"></select>
+                    <label class="admin__field"><span>Who is it for?</span>
+                        <select class="admin__select" id="addUser"></select></label>
+                    <label class="admin__field"><span>Game</span>
+                        <select class="admin__select" id="addGame"></select></label>
+                    <label class="admin__field"><span>Skill</span>
+                        <select class="admin__select" id="addSkill"></select></label>
+                    <label class="admin__field"><span>Coach (price)</span>
+                        <select class="admin__select" id="addCoach"></select></label>
+                    <label class="admin__field"><span>Date</span>
+                        <input type="date" class="admin__input admin__wide" id="addDate"></label>
+                    <label class="admin__field"><span>Start time</span>
+                        <select class="admin__select" id="addHour"></select></label>
                     <button type="button" class="booking__btn" id="addBooking">Add booking</button>
                 </div>
                 <p class="admin__message" id="addMessage"></p>
 
                 <h3>All bookings</h3>
                 <div class="admin__toolbar">
-                    <select class="admin__select" id="bookingFilter">
-                        <option value="upcoming">Upcoming</option>
-                        <option value="past">Past</option>
-                        <option value="all">All</option>
-                    </select>
+                    <label class="admin__field"><span>Show</span>
+                        <select class="admin__select" id="bookingFilter">
+                            <option value="upcoming">Upcoming</option>
+                            <option value="past">Past</option>
+                            <option value="all">All</option>
+                        </select></label>
                     <span class="admin__message" id="bookingMessage"></span>
                 </div>
                 <div id="bookingList"></div>
@@ -132,7 +141,8 @@
                 <h2>Users</h2>
                 <p class="admin__note">Everyone who signed up. You can make someone an admin or take it away, but never change your own role.</p>
                 <div class="admin__toolbar">
-                    <input type="text" class="admin__input" id="userSearch" placeholder="Search" aria-label="Search users">
+                    <label class="admin__field"><span>Search by name or email</span>
+                        <input type="text" class="admin__input admin__wide" id="userSearch" placeholder="Type to search"></label>
                     <span class="admin__message" id="userMessage"></span>
                 </div>
                 <div id="userList"></div>

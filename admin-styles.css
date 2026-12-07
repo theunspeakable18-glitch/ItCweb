@@ -114,7 +114,7 @@
 .admin__toolbar {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     gap: 12px;
     margin: 12px 0;
 }
@@ -230,6 +230,15 @@ textarea.admin__text {
     background-color: #161616;
 }
 
+/* a small label above a box */
+.admin__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #b9b9b9;
+    font-size: 0.85rem;
+}
+
 /* editing a row, button groups and the add-booking form */
 .admin__item {
     flex-wrap: wrap;
@@ -262,7 +271,7 @@ textarea.admin__text {
     display: flex;
     flex-basis: 100%;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     gap: 10px;
     padding-top: 12px;
     border-top: 1px solid #2a2a2a;
@@ -275,6 +284,7 @@ textarea.admin__text {
 .admin__form {
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-end;
     gap: 10px;
     margin: 10px 0;
 }
@@ -314,5 +324,9 @@ textarea.admin__text {
 
     .admin__money {
         text-align: left;
+    }
+
+    .admin__field {
+        width: 100%;
     }
 }

@@ -39,6 +39,14 @@
         return select;
     }
 
+    // a small label above a box, so you can see what it is for
+    function field(labelText, control) {
+        var wrap = el("label", "admin__field");
+        wrap.appendChild(el("span", "", labelText));
+        wrap.appendChild(control);
+        return wrap;
+    }
+
     // ---------- transactions ----------
     function visibleTransactions() {
         var which = txFilter.value;
@@ -104,8 +112,8 @@
             });
         });
 
-        editor.appendChild(amount);
-        editor.appendChild(status);
+        editor.appendChild(field("Amount (pesos)", amount));
+        editor.appendChild(field("Status", status));
         editor.appendChild(save);
         editor.appendChild(message);
         row.appendChild(editor);
@@ -256,9 +264,9 @@
             });
         });
 
-        editor.appendChild(date);
-        editor.appendChild(hour);
-        editor.appendChild(coach);
+        editor.appendChild(field("New date", date));
+        editor.appendChild(field("New start time", hour));
+        editor.appendChild(field("Coach", coach));
         editor.appendChild(save);
         editor.appendChild(message);
         row.appendChild(editor);
@@ -302,6 +310,11 @@
             option.value = u.user_id;
             addUser.appendChild(option);
         });
+        if (allUsers.length === 0) {
+            var none = el("option", "", "No users loaded yet");
+            none.value = "";
+            addUser.appendChild(none);
+        }
         if (chosen) addUser.value = chosen;
 
         // the games, skills and coaches (built once)
@@ -409,5 +422,8 @@
     }
 
     window.loadMoney = loadMoney;
+
+    // fill the add-booking boxes right away (the users arrive a moment later)
+    fillAddForm();
 
 })();
