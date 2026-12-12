@@ -35,7 +35,7 @@ document.getElementById('acctLogout').addEventListener('click', async () => {
 
 // ---------- sessions ----------
 function makeItem(b, canCancel) {
-    const game = b.game || 'Valorant';
+    const game = (typeof GAME_NAMES !== 'undefined' && GAME_NAMES[b.game]) || b.game || 'Valorant';
     const li = document.createElement('li');
     li.innerHTML = '<div><b>' + game + ' ' + b.skill + ' with ' + trainerName(b.trainer) + '</b>' +
         '<small>' + formatDate(b.date) + ' at ' + formatTime(b.hour) + '</small></div>';
@@ -71,8 +71,8 @@ async function renderSessions() {
     pastList.classList.add('is-past');
 
     if (upcoming.length === 0) {
-        upList.innerHTML = '<li class="acct__empty">No upcoming sessions. Pick a game to book one: ' +
-            '<a href="val.html">Valorant</a>, <a href="lol.html">LoL</a> or <a href="cs2.html">CS2</a>.</li>';
+        upList.innerHTML = '<li class="acct__empty">No upcoming sessions. Pick a game on the ' +
+            '<a href="home.html">home page</a> to book one.</li>';
     } else {
         upcoming.forEach(b => upList.appendChild(makeItem(b, true)));
     }

@@ -14,6 +14,7 @@
     <script src="security.js"></script>
     <script src="guard.js"></script>
     <script src="home.js" defer></script>
+    <script src="games.js" defer></script>
     <script src="booking.js" defer></script>
 
     <nav class="navbar">
@@ -75,35 +76,8 @@
                 </div>
 
                 <h2 class="dash__title" id="games">Games</h2>
-                <div class="dash__games">
-                    <a href="val.html" class="dash__game dash__card">
-                        <video autoplay muted loop playsinline class="dash__video">
-                            <source src="Video/Valorant.mp4" type="video/mp4">
-                        </video>
-                        <div class="dash__game-body">
-                            <b>Valorant</b>
-                            <small>Aim, Movement, Gamesense</small>
-                        </div>
-                    </a>
-                    <a href="lol.html" class="dash__game dash__card">
-                        <video autoplay muted loop playsinline class="dash__video">
-                            <source src="Video/League of Legends.mp4" type="video/mp4">
-                        </video>
-                        <div class="dash__game-body">
-                            <b>League of Legends</b>
-                            <small>Laning, Macro, Teamfights</small>
-                        </div>
-                    </a>
-                    <a href="cs2.html" class="dash__game dash__card">
-                        <video autoplay muted loop playsinline class="dash__video">
-                            <source src="Video/CS2.mp4" type="video/mp4">
-                        </video>
-                        <div class="dash__game-body">
-                            <b>Counter Strike 2</b>
-                            <small>Aim, Movement, Gamesense</small>
-                        </div>
-                    </a>
-                </div>
+                <div class="dash__games" id="gameGrid"></div>
+
 
                 <h2 class="dash__title">Recent transactions</h2>
                 <div class="dash__card">

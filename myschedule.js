@@ -2,11 +2,11 @@
 // Bookings come from booking.js (loaded from Supabase).
 // To book a new session, go to a game page. You can cancel a session here.
 
-var gameInfo = {
-    Valorant: { name: "Valorant", page: "val.html" },
-    LoL: { name: "League of Legends", page: "lol.html" },
-    CS2: { name: "Counter-Strike 2", page: "cs2.html" }
-};
+// every game, built from games.js
+var gameInfo = {};
+GAMES.forEach(function (game) {
+    gameInfo[game.key] = { name: game.name, page: game.page };
+});
 
 var weekBox = document.getElementById("weekList");
 var totalText = document.getElementById("planTotal");

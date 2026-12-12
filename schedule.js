@@ -1,11 +1,11 @@
 // schedule.js - home page: schedule, stats and transactions
 // Everything comes from your bookings. booking.js loads them from Supabase.
 
-var gameInfo = {
-    Valorant: { name: "Valorant", page: "val.html" },
-    LoL: { name: "League of Legends", page: "lol.html" },
-    CS2: { name: "Counter-Strike 2", page: "cs2.html" }
-};
+// every game, built from games.js
+var gameInfo = {};
+GAMES.forEach(function (game) {
+    gameInfo[game.key] = { name: game.name, page: game.page };
+});
 
 // the date and time a booking starts
 function bookingTime(b) {
@@ -232,3 +232,56 @@ function showAdminThings() {
 }
 
 ready.then(showAdminThings);
+
+// the game cards (built from games.js, so a new game shows up by itself)
+function showGameCards() {
+    var grid = document.getElementById("gameGrid");
+    if (!grid) return;
+
+    GAMES.forEach(function (game) {
+        var card = document.createElement("a");
+        card.className = "dash__game dash__card";
+        card.href = game.page;
+
+        var video = null;
+        if (game.video) {
+            video = document.createElement("video");
+            var source = document.createElement("source");
+            video.className = "dash__video";
+            video.muted = true;
+            video.loop = true;
+            video.autoplay = true;
+            video.setAttribute("playsinline", "");
+            source.src = game.video;
+            source.type = "video/mp4";
+            video.appendChild(source);
+            card.appendChild(video);
+        } else {
+            // no video yet: a plain colored card with the game name
+            var poster = document.createElement("div");
+            poster.className = "dash__poster";
+            poster.style.backgroundColor = game.color;
+            poster.textContent = game.name;
+            card.appendChild(poster);
+        }
+
+        var body = document.createElement("div");
+        var title = document.createElement("b");
+        var skills = document.createElement("small");
+        body.className = "dash__game-body";
+        title.textContent = game.name;
+        skills.textContent = game.skills.map(function (skill) { return skill.name; }).join(", ");
+        body.appendChild(title);
+        body.appendChild(skills);
+        card.appendChild(body);
+
+        grid.appendChild(card);
+
+        if (video) {
+            var playing = video.play();
+            if (playing && playing.catch) playing.catch(function () {});
+        }
+    });
+}
+
+showGameCards();

@@ -1,0 +1,214 @@
+/* ==========================================================================
+   SCHEDULE PAGE
+   Save this file next to your pages. schedule.html and home.html link to it,
+   so you do not need to paste it into istyles.css. It reuses .dash, .dash__card and your .booking__ styles.
+   ========================================================================== */
+
+/* link on the home page */
+.dash__more {
+    display: inline-block;
+    margin-top: 14px;
+    color: #ff8177;
+    text-decoration: none;
+}
+
+.dash__more:hover {
+    text-decoration: underline;
+}
+
+/* page heading */
+.plan__top {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 24px 30px 0;
+}
+
+.plan__top h1 {
+    font-size: 2rem;
+    margin-bottom: 6px;
+}
+
+.plan__top p {
+    color: #b9b9b9;
+}
+
+.plan__container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 20px;
+    align-items: start;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 20px 30px 40px;
+}
+
+/* the week: one row for each day */
+.plan__week {
+    display: grid;
+    gap: 10px;
+}
+
+.week__day {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    padding: 14px 18px;
+}
+
+.week__day.today {
+    border-color: #ff8177;
+}
+
+.week__name {
+    padding-top: 8px;
+}
+
+.week__name small {
+    display: block;
+    color: #b9b9b9;
+    font-weight: 400;
+}
+
+.week__sessions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.week__session {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 8px 14px;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background-color: #1d1d1d;
+}
+
+.week__link {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.week__link small {
+    display: block;
+    color: #b9b9b9;
+}
+
+.week__link:hover b {
+    color: #ff8177;
+}
+
+.week__remove {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    color: #ff8177;
+    cursor: pointer;
+}
+
+.week__remove:hover {
+    background-color: #2a2a2a;
+}
+
+.week__free {
+    padding-top: 8px;
+    color: #b9b9b9;
+}
+
+/* add a session */
+.plan__add {
+    position: sticky;
+    top: 102px;
+}
+
+.plan__add h2 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.plan__add h3 {
+    font-size: 1rem;
+    margin: 18px 0 8px;
+}
+
+.plan__note {
+    color: #b9b9b9;
+    line-height: 1.6;
+}
+
+.plan__input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background-color: #161616;
+    color: #ffffff;
+    font-size: 1rem;
+    caret-color: auto;
+}
+
+/* smaller screens */
+@media (max-width: 1000px) {
+    .plan__container {
+        grid-template-columns: 1fr;
+    }
+
+    .plan__add {
+        position: static;
+        order: -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .plan__top {
+        padding: 16px 16px 0;
+    }
+
+    .plan__container {
+        padding: 16px 16px 32px;
+    }
+
+    .week__day {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .week__name {
+        padding-top: 0;
+    }
+
+    .week__free {
+        padding-top: 0;
+    }
+}
+
+/* announcement bar from the admin (home page) */
+.notice {
+    padding: 12px 30px;
+    background-color: #242424;
+    border-bottom: 1px solid #2a2a2a;
+    color: #ffffff;
+    text-align: center;
+}
+
+.notice[hidden] {
+    display: none;
+}
+
+/* game card without a video */
+.dash__poster {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 16 / 10;
+    padding: 16px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xlfwdposfgtphyqyduei.supabase.co; media-src 'self'; font-src 'self' data:; connect-src 'self' https://xlfwdposfgtphyqyduei.supabase.co wss://xlfwdposfgtphyqyduei.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'">
+    <title>Fortnite training</title>
+    <link rel="stylesheet" href="istyles.css">
+    <link rel="stylesheet" href="booking-confirm.css">
+</head>
+<body data-game="Fortnite">
+
+    <script src="app.js"></script>
+    <script src="security.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="guard.js"></script>
+    <script src="games.js" defer></script>
+    <script src="game-page.js" defer></script>
+    <script src="booking.js" defer></script>
+
+    <nav class="navbar">
+        <div class="navbar__container">
+            <a id="navbar__logo">GitGud</a>
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="navbar__menu">
+                <li class="navbar__item">
+                    <a href="home.html" class="navbar__links">Home</a>
+                </li>
+                <li class="navbar__item">
+                    <a href="about_us.html" class="navbar__links">About Us</a>
+                </li>
+                <li class="navbar__item">
+                    <a href="account.html" class="navbar__links">Account</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="itemselection">
+        <div class="is__container">
+            <ul class="is__menu" id="skillTabs"></ul>
+            <div class="tab-content" id="skillPanels"></div>
+        </div>
+    </section>
+</body>
+</html>

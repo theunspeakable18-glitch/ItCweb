@@ -1,50 +1,14 @@
-const TRAINERS = {
-    Valorant: {
-        Aim: [
-            { id: 'a1', name: 'Mika', role: 'Duelist main', bio: 'Crosshair placement and first-bullet accuracy.', price: 500, days: [1, 2, 3, 4, 5], from: 17, to: 21 },
-            { id: 'a2', name: 'Dante', role: 'Sentinel main', bio: 'Spray control and holding angles.', price: 450, days: [0, 2, 4, 6], from: 10, to: 16 },
-            { id: 'a3', name: 'Ayla', role: 'Flex player', bio: 'Warm-up routines and fixing bad habits.', price: 400, days: [1, 3, 5, 6], from: 14, to: 20 }
-        ],
-        Movement: [
-            { id: 'm1', name: 'Juno', role: 'Initiator main', bio: 'Shoulder peeks, jiggles and counter-strafing.', price: 450, days: [1, 2, 3, 4], from: 18, to: 22 },
-            { id: 'm2', name: 'Rex', role: 'Duelist main', bio: 'Wide swings, trades and crossfires.', price: 500, days: [0, 5, 6], from: 9, to: 15 },
-            { id: 'm3', name: 'Sol', role: 'Controller main', bio: 'Positioning and quiet rotations.', price: 400, days: [2, 3, 4, 5], from: 15, to: 19 }
-        ],
-        Gamesense: [
-            { id: 'g1', name: 'Nova', role: 'In-game leader', bio: 'Round reads, calls and team economy.', price: 600, days: [1, 3, 5], from: 16, to: 21 },
-            { id: 'g2', name: 'Kai', role: 'Controller main', bio: 'Utility timing and site retakes.', price: 500, days: [0, 2, 4, 6], from: 11, to: 17 },
-            { id: 'g3', name: 'Wren', role: 'Analyst', bio: 'Replay reviews and decision making.', price: 450, days: [1, 2, 3, 4, 5], from: 19, to: 22 }
-        ]
-    },
-    CS2: {
-        Aim: [
-            { id: 'ca1', name: 'Tomas', role: 'Entry fragger', bio: 'Crosshair placement and spray control.', price: 450, days: [1, 2, 3, 4], from: 17, to: 21 },
-            { id: 'ca2', name: 'Lena', role: 'AWPer', bio: 'Holding angles and flick consistency.', price: 500, days: [0, 3, 5, 6], from: 12, to: 18 }
-        ],
-        Movement: [
-            { id: 'cm1', name: 'Viktor', role: 'Rifler', bio: 'Counter-strafing and clean peeks.', price: 400, days: [1, 2, 4, 5], from: 18, to: 22 },
-            { id: 'cm2', name: 'Pia', role: 'Lurker', bio: 'Quiet movement and map timings.', price: 450, days: [0, 2, 6], from: 10, to: 16 }
-        ],
-        Gamesense: [
-            { id: 'cg1', name: 'Ivo', role: 'In-game leader', bio: 'Economy, defaults and mid-round calls.', price: 600, days: [1, 3, 5], from: 16, to: 21 },
-            { id: 'cg2', name: 'Sana', role: 'Support', bio: 'Utility usage, trades and demo reviews.', price: 500, days: [0, 2, 4, 6], from: 11, to: 17 }
-        ]
-    },
-    LoL: {
-        Laning: [
-            { id: 'ln1', name: 'Bram', role: 'Mid laner', bio: 'Last-hitting, trading and wave control.', price: 500, days: [1, 2, 3, 4], from: 17, to: 21 },
-            { id: 'ln2', name: 'Cleo', role: 'ADC main', bio: 'Bot lane spacing and farming under pressure.', price: 450, days: [0, 3, 5, 6], from: 12, to: 18 }
-        ],
-        Macro: [
-            { id: 'mc1', name: 'Hana', role: 'Jungler', bio: 'Pathing, objectives and tempo.', price: 500, days: [1, 2, 4, 5], from: 18, to: 22 },
-            { id: 'mc2', name: 'Dmitri', role: 'Support main', bio: 'Vision control and rotations.', price: 400, days: [0, 2, 6], from: 10, to: 16 }
-        ],
-        Teamfights: [
-            { id: 'tf1', name: 'Tala', role: 'Top laner', bio: 'Engage timing and peeling for your carries.', price: 450, days: [1, 3, 5], from: 16, to: 21 },
-            { id: 'tf2', name: 'Reuben', role: 'ADC main', bio: 'Positioning and target priority.', price: 500, days: [0, 2, 4, 6], from: 11, to: 17 }
-        ]
-    }
-};
+// Coaches by game and skill, and the game names. Both are built from games.js.
+const TRAINERS = {};
+const GAME_NAMES = {};
+
+GAMES.forEach(game => {
+    GAME_NAMES[game.key] = game.name;
+    TRAINERS[game.key] = {};
+    game.skills.forEach(skill => {
+        TRAINERS[game.key][skill.name] = skill.coaches;
+    });
+});
 
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -117,16 +81,18 @@ function bookingErrorMessage(error) {
 // Prices the admin saved in the database replace the default prices written above
 async function loadPrices() {
     try {
-        const { data, error } = await Security.client.from('trainer_prices').select('trainer_id, price');
+        const { data, error } = await Security.client.from('trainer_prices').select('trainer_id, price, active');
         if (error) throw error;
 
         const prices = {};
-        data.forEach(r => { prices[r.trainer_id] = r.price; });
+        const switches = {};
+        data.forEach(r => { prices[r.trainer_id] = r.price; switches[r.trainer_id] = r.active; });
 
         Object.values(TRAINERS).forEach(game => {
             Object.values(game).forEach(list => {
                 list.forEach(t => {
                     if (prices[t.id] !== undefined) t.price = prices[t.id];
+                    if (switches[t.id] === false) t.active = false;
                 });
             });
         });
@@ -181,7 +147,6 @@ function getOpenSlots(trainer, dateString) {
 }
 
 // ---------- the confirmation window ----------
-const GAME_NAMES = { Valorant: 'Valorant', CS2: 'Counter-Strike 2', LoL: 'League of Legends' };
 
 function confirmRow(label, value, extraClass) {
     return '<li' + (extraClass ? ' class="' + extraClass + '"' : '') + '><span>' + label + '</span><b>' + value + '</b></li>';
@@ -294,7 +259,7 @@ function setupBooking(box) {
 
     function renderTrainers() {
         trainerBox.innerHTML = '';
-        trainers.forEach(t => {
+        trainers.filter(t => t.active !== false).forEach(t => {
             const btn = document.createElement('button');
             btn.className = 'booking__trainer' + (state.trainer === t ? ' selected' : '');
             btn.innerHTML = '<b>' + t.name + '</b><small>' + t.role + '</small><small>' + formatPrice(t.price) + ' per session</small><span>' + t.bio + '</span>';
