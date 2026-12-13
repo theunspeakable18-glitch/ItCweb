@@ -1,0 +1,119 @@
+/* ==========================================================================
+   GAME PAGES: previews of the other games
+   Save this file next to your pages. The seven game pages link to it.
+   (If you merge it into istyles.css, paste it at the very bottom.)
+   ========================================================================== */
+
+.is__menu {
+    overflow-y: auto;
+}
+
+.is__menu li.is__label {
+    margin-top: 14px;
+    padding: 8px 16px 0;
+    border-left: 0;
+    color: #b9b9b9;
+    font-size: 0.85rem;
+    cursor: default;
+}
+
+.is__menu li.is__label:hover {
+    background-color: transparent;
+    color: #b9b9b9;
+}
+
+.is__menu li.is__other {
+    padding: 0;
+    border-left: 0;
+}
+
+.is__menu li.is__other:hover {
+    background-color: transparent;
+}
+
+.preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background-color: #161616;
+    color: #ffffff;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+
+.preview:hover {
+    border-color: #555555;
+}
+
+.preview:focus-visible {
+    outline: 2px solid #ff8177;
+    outline-offset: 2px;
+}
+
+.preview__thumb {
+    display: flex;
+    flex: 0 0 44px;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.preview__text {
+    min-width: 0;
+}
+
+.preview__text b {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.preview__text small {
+    display: block;
+    overflow: hidden;
+    color: #b9b9b9;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* the strip under the page, for phones */
+.other-games {
+    display: none;
+    padding: 0 16px 40px;
+    background-color: #161616;
+    color: #ffffff;
+}
+
+.other-games h2 {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.other-games__row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.other-games__row .preview {
+    flex: 0 0 240px;
+}
+
+@media (max-width: 768px) {
+    .is__menu li.is__label,
+    .is__menu li.is__other {
+        display: none;
+    }
+
+    .other-games {
+        display: block;
+    }
+}
