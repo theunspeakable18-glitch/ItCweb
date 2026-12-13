@@ -212,3 +212,8 @@
     color: #ffffff;
     text-align: center;
 }
+
+.dash__poster--image {
+    background-size: cover;
+    background-position: center;
+}

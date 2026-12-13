@@ -234,35 +234,79 @@ function showAdminThings() {
 ready.then(showAdminThings);
 
 // the game cards (built from games.js, so a new game shows up by itself)
+// A card shows a looping video if the game has one, otherwise its picture, otherwise a plain colored card.
+
+// the picture or colored block used when there is no video (or the video file is missing)
+function makePoster(game) {
+    var poster = document.createElement("div");
+    poster.className = "dash__poster";
+
+    if (game.image) {
+        poster.style.backgroundImage = "url(" + JSON.stringify(game.image) + ")";
+        poster.classList.add("dash__poster--image");
+    } else {
+        poster.style.backgroundColor = game.color;
+        poster.textContent = game.name;
+    }
+    return poster;
+}
+
+// starts loading and playing a video (used when its card comes into view)
+function startVideo(video) {
+    var source = video.querySelector("source");
+    source.src = video.dataset.src;
+    video.load();
+
+    var playing = video.play();
+    if (playing && playing.catch) playing.catch(function () {});
+}
+
 function showGameCards() {
     var grid = document.getElementById("gameGrid");
     if (!grid) return;
 
+    // videos only start downloading when their card is on screen, so the page loads faster
+    var watcher = null;
+    if ("IntersectionObserver" in window) {
+        watcher = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    startVideo(entry.target);
+                    watcher.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: "200px" });
+    }
+
     GAMES.forEach(function (game) {
         var card = document.createElement("a");
+        var video = null;
+
         card.className = "dash__game dash__card";
         card.href = game.page;
 
-        var video = null;
         if (game.video) {
-            video = document.createElement("video");
             var source = document.createElement("source");
+            video = document.createElement("video");
+
             video.className = "dash__video";
             video.muted = true;
             video.loop = true;
-            video.autoplay = true;
+            video.preload = "none";
             video.setAttribute("playsinline", "");
-            source.src = game.video;
+            video.dataset.src = game.video;
+            if (game.image) video.poster = game.image;
             source.type = "video/mp4";
+
+            // the video file is missing or broken: show the picture or the colored card instead
+            source.addEventListener("error", function () {
+                if (video.parentNode === card) card.replaceChild(makePoster(game), video);
+            });
+
             video.appendChild(source);
             card.appendChild(video);
         } else {
-            // no video yet: a plain colored card with the game name
-            var poster = document.createElement("div");
-            poster.className = "dash__poster";
-            poster.style.backgroundColor = game.color;
-            poster.textContent = game.name;
-            card.appendChild(poster);
+            card.appendChild(makePoster(game));
         }
 
         var body = document.createElement("div");
@@ -278,8 +322,8 @@ function showGameCards() {
         grid.appendChild(card);
 
         if (video) {
-            var playing = video.play();
-            if (playing && playing.catch) playing.catch(function () {});
+            if (watcher) watcher.observe(video);
+            else startVideo(video);
         }
     });
 }

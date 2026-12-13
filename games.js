@@ -1,7 +1,12 @@
 // games.js - every game, skill and coach on the site. This is the ONE place to add or change them.
 //
-// Each game has: key (letters and digits, 2-12), name, page (its training page), video (or null),
-// color (the card color when there is no video) and a list of skills.
+// Each game has: key (letters and digits, 2-12), name, short (2-4 letters for the small previews),
+// page (its training page), video (a short looping clip in the Video folder, or null),
+// image (a picture to show instead of, or while loading, the video; or null),
+// color (the card color when there is no video or picture) and a list of skills.
+//
+// The clip for each game must be named exactly as its video line says. Until the file exists,
+// the card shows its picture or its color, so nothing looks broken.
 // Each skill has: name (letters only, 2-20), text (the paragraph on the training page) and its coaches.
 // Each coach has: id (2-6 lowercase letters or digits, never used twice), name, role, bio,
 // price (pesos, per session), days (0 = Sunday ... 6 = Saturday) and from/to (hours, 24-hour clock).
@@ -9,14 +14,16 @@
 // To ADD A COACH or SKILL: add it below, upload this file, then open Admin -> Coaches and press Save
 // so the database learns the new coach's price.
 // To ADD A GAME: add it below, copy val.html to a new page (change data-game and the file name),
-// and run add-games.sql if the game key is new to the database.
+// then open Admin -> Coaches and press Save.
 
 var GAMES = [
     {
         key: "Valorant",
         name: "Valorant",
+        short: "VAL",
         page: "val.html",
         video: "Video/Valorant.mp4",
+        image: null,
         color: "#3a2024",
         skills: [
             {
@@ -75,8 +82,10 @@ var GAMES = [
     {
         key: "LoL",
         name: "League of Legends",
+        short: "LoL",
         page: "lol.html",
         video: "Video/League of Legends.mp4",
+        image: null,
         color: "#2a2a3a",
         skills: [
             {
@@ -132,8 +141,10 @@ var GAMES = [
     {
         key: "CS2",
         name: "Counter-Strike 2",
+        short: "CS2",
         page: "cs2.html",
         video: "Video/CS2.mp4",
+        image: null,
         color: "#3a3020",
         skills: [
             {
@@ -189,8 +200,10 @@ var GAMES = [
     {
         key: "Dota2",
         name: "Dota 2",
+        short: "D2",
         page: "dota2.html",
-        video: null,
+        video: "Video/Dota2.mp4",
+        image: null,
         color: "#3b1f1f",
         skills: [
             {
@@ -230,8 +243,10 @@ var GAMES = [
     {
         key: "Apex",
         name: "Apex Legends",
+        short: "APEX",
         page: "apex.html",
-        video: null,
+        video: "Video/Apex.mp4",
+        image: null,
         color: "#3a1e1e",
         skills: [
             {
@@ -271,8 +286,10 @@ var GAMES = [
     {
         key: "Fortnite",
         name: "Fortnite",
+        short: "FN",
         page: "fortnite.html",
-        video: null,
+        video: "Video/Fortnite.mp4",
+        image: null,
         color: "#1f2a3b",
         skills: [
             {
@@ -312,8 +329,10 @@ var GAMES = [
     {
         key: "MLBB",
         name: "Mobile Legends",
+        short: "MLBB",
         page: "mlbb.html",
-        video: null,
+        video: "Video/MLBB.mp4",
+        image: null,
         color: "#2b1f3b",
         skills: [
             {
