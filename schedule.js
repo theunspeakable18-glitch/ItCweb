@@ -300,6 +300,7 @@ function showGameCards() {
 
             // the video file is missing or broken: show the picture or the colored card instead
             source.addEventListener("error", function () {
+                console.warn("Could not load the video " + game.video + ". Showing the picture or colored card instead.");
                 if (video.parentNode === card) card.replaceChild(makePoster(game), video);
             });
 
