@@ -251,11 +251,14 @@ function makePoster(game) {
     return poster;
 }
 
-// starts loading and playing a video (used when its card comes into view)
+// plays a video, and loads it the first time
 function startVideo(video) {
-    var source = video.querySelector("source");
-    source.src = video.dataset.src;
-    video.load();
+    if (!video.dataset.started) {
+        var source = video.querySelector("source");
+        source.src = video.dataset.src;
+        video.dataset.started = "yes";
+        video.load();
+    }
 
     var playing = video.play();
     if (playing && playing.catch) playing.catch(function () {});
@@ -265,17 +268,19 @@ function showGameCards() {
     var grid = document.getElementById("gameGrid");
     if (!grid) return;
 
-    // videos only start downloading when their card is on screen, so the page loads faster
+    // People who asked their device for less motion get the picture or colored card, not moving videos
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // A video only loads when its card is on screen, plays while it is visible and pauses when you
+    // scroll away. This keeps the page smooth, because only a few videos play at the same time.
     var watcher = null;
     if ("IntersectionObserver" in window) {
         watcher = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    startVideo(entry.target);
-                    watcher.unobserve(entry.target);
-                }
+                if (entry.isIntersecting) startVideo(entry.target);
+                else entry.target.pause();
             });
-        }, { rootMargin: "200px" });
+        }, { threshold: 0.25 });
     }
 
     GAMES.forEach(function (game) {
@@ -285,7 +290,7 @@ function showGameCards() {
         card.className = "dash__game dash__card";
         card.href = game.page;
 
-        if (game.video) {
+        if (game.video && !reduceMotion) {
             var source = document.createElement("source");
             video = document.createElement("video");
 
