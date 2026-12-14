@@ -22,7 +22,7 @@ var GAMES = [
         name: "Valorant",
         short: "VAL",
         page: "val.html",
-        video: "Video/Valorant.mp4",
+        video: null,
         image: null,
         color: "#3a2024",
         skills: [
@@ -84,7 +84,7 @@ var GAMES = [
         name: "League of Legends",
         short: "LoL",
         page: "lol.html",
-        video: "Video/League of Legends.mp4",
+        video: null,
         image: null,
         color: "#2a2a3a",
         skills: [
@@ -143,7 +143,7 @@ var GAMES = [
         name: "Counter-Strike 2",
         short: "CS2",
         page: "cs2.html",
-        video: "Video/CS2.mp4",
+        video: null,
         image: null,
         color: "#3a3020",
         skills: [
@@ -202,7 +202,7 @@ var GAMES = [
         name: "Dota 2",
         short: "D2",
         page: "dota2.html",
-        video: "Video/Dota2.mp4",
+        video: null,
         image: null,
         color: "#3b1f1f",
         skills: [
@@ -245,7 +245,7 @@ var GAMES = [
         name: "Apex Legends",
         short: "APEX",
         page: "apex.html",
-        video: "Video/Apex.mp4",
+        video: null,
         image: null,
         color: "#3a1e1e",
         skills: [
@@ -288,7 +288,7 @@ var GAMES = [
         name: "Fortnite",
         short: "FN",
         page: "fortnite.html",
-        video: "Video/Fortnite.mp4",
+        video: null,
         image: null,
         color: "#1f2a3b",
         skills: [
@@ -331,7 +331,7 @@ var GAMES = [
         name: "Mobile Legends",
         short: "MLBB",
         page: "mlbb.html",
-        video: "Video/MLBB.mp4",
+        video: null,
         image: null,
         color: "#2b1f3b",
         skills: [
