@@ -1,28 +1,4 @@
-// schedule.js - home page: schedule, stats and transactions
-// Everything comes from your bookings. booking.js loads them from Supabase.
-
-// every game, built from games.js
-var gameInfo = {};
-GAMES.forEach(function (game) {
-    gameInfo[game.key] = { name: game.name, page: game.page };
-});
-
-// the date and time a booking starts
-function bookingTime(b) {
-    var parts = b.date.split("-").map(Number);
-    return new Date(parts[0], parts[1] - 1, parts[2], b.hour);
-}
-
-// find a trainer from the trainer id
-function findTrainer(id) {
-    var all = Object.values(TRAINERS).flatMap(function (game) { return Object.values(game); }).flat();
-    return all.find(function (t) { return t.id === id; });
-}
-
-function trainerLabel(id) {
-    var found = findTrainer(id);
-    return found ? found.name : "Trainer";
-}
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 // the two boxes at the top: sessions in the next 7 days, and the next session
 function showStats(upcoming, inAWeek) {
@@ -38,7 +14,6 @@ function showStats(upcoming, inAWeek) {
     }
 }
 
-// the schedule panel: each session is a link to its game page
 function showSchedule(upcoming) {
     var list = document.getElementById("schedList");
     var emptyText = document.getElementById("schedEmpty");
@@ -56,7 +31,7 @@ function showSchedule(upcoming) {
         var info = document.createElement("div");
         var title = document.createElement("b");
         var when = document.createElement("small");
-        title.textContent = b.skill + " with " + trainerLabel(b.trainer);
+        title.textContent = b.skill + " with " + trainerName(b.trainer);
         when.textContent = formatDate(b.date) + " at " + formatTime(b.hour);
         info.appendChild(title);
         info.appendChild(when);
@@ -71,47 +46,58 @@ function showSchedule(upcoming) {
     });
 }
 
-// the transactions card, drawn from the old way (your bookings and today's prices)
-// This is only used if the transactions table does not exist yet.
-function showTransactionsFromBookings(all, now) {
+function makeTransactionRow(title, info, amount, status, statusClass) {
+    var row = document.createElement("div");
+    row.className = "dash__txrow";
+
+    var left = document.createElement("div");
+    var titleEl = document.createElement("b");
+    var infoEl = document.createElement("small");
+    titleEl.textContent = title;
+    infoEl.textContent = info;
+    left.appendChild(titleEl);
+    left.appendChild(infoEl);
+
+    var right = document.createElement("div");
+    var amountEl = document.createElement("b");
+    var statusEl = document.createElement("small");
+    right.className = "dash__txright";
+    amountEl.textContent = amount;
+    statusEl.textContent = status;
+    if (statusClass) statusEl.className = statusClass;
+    right.appendChild(amountEl);
+    right.appendChild(statusEl);
+
+    row.appendChild(left);
+    row.appendChild(right);
+    return row;
+}
+
+function fillTransactions(rows) {
     var txList = document.getElementById("txList");
     var txEmpty = document.getElementById("txEmpty");
 
-    var latest = all.slice().sort(function (a, b) { return bookingTime(b) - bookingTime(a); }).slice(0, 5);
-
     txList.innerHTML = "";
-    txEmpty.hidden = latest.length > 0;
-
-    latest.forEach(function (b) {
-        var row = document.createElement("div");
-        row.className = "dash__txrow";
-
-        var left = document.createElement("div");
-        var title = document.createElement("b");
-        var info = document.createElement("small");
-        title.textContent = gameInfo[b.game].name + ": " + b.skill + " with " + trainerLabel(b.trainer);
-        info.textContent = formatDate(b.date) + " at " + formatTime(b.hour);
-        left.appendChild(title);
-        left.appendChild(info);
-
-        // right: the coach's price and the status
-        var trainer = findTrainer(b.trainer);
-        var right = document.createElement("div");
-        var amount = document.createElement("b");
-        var status = document.createElement("small");
-        right.className = "dash__txright";
-        amount.textContent = trainer ? formatPrice(trainer.price) : "";
-        status.textContent = bookingTime(b) > now ? "Confirmed" : "Completed";
-        right.appendChild(amount);
-        right.appendChild(status);
-
-        row.appendChild(left);
-        row.appendChild(right);
-        txList.appendChild(row);
-    });
+    txEmpty.hidden = rows.length > 0;
+    rows.forEach(function (row) { txList.appendChild(row); });
 }
 
-// the transactions card: your latest transactions, with the price you were charged
+// Fallback for when the transactions table does not exist yet: use bookings and today's prices
+function showTransactionsFromBookings(all, now) {
+    var latest = all.slice().sort(function (a, b) { return bookingTime(b) - bookingTime(a); }).slice(0, 5);
+
+    fillTransactions(latest.map(function (b) {
+        var trainer = findTrainer(b.trainer);
+        return makeTransactionRow(
+            gameInfo[b.game].name + ": " + b.skill + " with " + trainerName(b.trainer),
+            formatDate(b.date) + " at " + formatTime(b.hour),
+            trainer ? formatPrice(trainer.price) : "",
+            bookingTime(b) > now ? "Confirmed" : "Completed"
+        );
+    }));
+}
+
+// Latest 5 transactions, showing the price that was charged at booking time
 function showTransactions(all, now) {
     Security.client.from("transactions").select("*").order("created_at", { ascending: false }).limit(5).then(function (result) {
         if (result.error) {
@@ -119,57 +105,36 @@ function showTransactions(all, now) {
             return;
         }
 
-        var txList = document.getElementById("txList");
-        var txEmpty = document.getElementById("txEmpty");
-
-        txList.innerHTML = "";
-        txEmpty.hidden = result.data.length > 0;
-
-        result.data.forEach(function (t) {
-            var row = document.createElement("div");
-            row.className = "dash__txrow";
-
-            var left = document.createElement("div");
-            var title = document.createElement("b");
-            var info = document.createElement("small");
-            title.textContent = (gameInfo[t.game] ? gameInfo[t.game].name : t.game) + ": " + t.skill + " with " + trainerLabel(t.trainer_id);
-            info.textContent = formatDate(t.session_date) + " at " + formatTime(t.session_hour);
-            left.appendChild(title);
-            left.appendChild(info);
-
-            var right = document.createElement("div");
-            var amount = document.createElement("b");
-            var status = document.createElement("small");
-            right.className = "dash__txright";
-            amount.textContent = formatPrice(t.amount);
+        fillTransactions(result.data.map(function (t) {
+            var game = gameInfo[t.game] ? gameInfo[t.game].name : t.game;
+            var status;
+            var statusClass = "";
 
             if (t.status === "cancelled") {
-                status.textContent = "Cancelled";
-                status.className = "cancelled";
+                status = "Cancelled";
+                statusClass = "cancelled";
             } else if (t.status === "refunded") {
-                status.textContent = "Refunded";
+                status = "Refunded";
             } else {
-                var parts = t.session_date.split("-").map(Number);
-                var start = new Date(parts[0], parts[1] - 1, parts[2], t.session_hour);
-                status.textContent = start > now ? "Confirmed" : "Completed";
+                status = bookingTime({ date: t.session_date, hour: t.session_hour }) > now ? "Confirmed" : "Completed";
             }
 
-            right.appendChild(amount);
-            right.appendChild(status);
-            row.appendChild(left);
-            row.appendChild(right);
-            txList.appendChild(row);
-        });
+            return makeTransactionRow(
+                game + ": " + t.skill + " with " + trainerName(t.trainer_id),
+                formatDate(t.session_date) + " at " + formatTime(t.session_hour),
+                formatPrice(t.amount),
+                status,
+                statusClass
+            );
+        }));
     });
 }
 
-// load your bookings, then fill in the page
 function showHome() {
     loadBookings().then(function (all) {
         var now = new Date();
-        var inAWeek = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+        var inAWeek = new Date(now.getTime() + 7 * DAY_MS);
 
-        // only bookings for our three games
         all = all.filter(function (b) { return gameInfo[b.game]; });
 
         var upcoming = all.filter(function (b) { return bookingTime(b) > now; });
@@ -181,11 +146,8 @@ function showHome() {
     });
 }
 
-ready.then(showHome);
-
-// the site settings (editable by the admin) and the Admin link (only shown to admins)
-function showAdminThings() {
-    // text, announcement, contact details and picture that the admin set
+// Banner text, announcement, footer contact details and banner picture, all editable by the admin
+function applySiteSettings() {
     Security.client.from("site_settings").select("key, value").then(function (result) {
         if (!result.data) return;
 
@@ -208,14 +170,17 @@ function showAdminThings() {
             notice.hidden = false;
         }
 
-        // only use a picture that is stored in our own Supabase project
+        // only trust a picture stored in our own Supabase project
         var image = document.getElementById("bannerImage");
         if (image && settings.home_image && typeof SUPABASE_URL !== "undefined" &&
             settings.home_image.indexOf(SUPABASE_URL) === 0) {
             image.src = settings.home_image;
         }
     });
+}
 
+// The Admin menu link is only added for admins
+function showAdminLink() {
     Security.client.rpc("is_admin").then(function (result) {
         var menu = document.querySelector(".navbar__menu");
         if (result.data !== true || !menu) return;
@@ -231,12 +196,7 @@ function showAdminThings() {
     });
 }
 
-ready.then(showAdminThings);
-
-// the game cards (built from games.js, so a new game shows up by itself)
-// A card shows a looping video if the game has one, otherwise its picture, otherwise a plain colored card.
-
-// the picture or colored block used when there is no video (or the video file is missing)
+// Game cards: looping video if the game has one, else its picture, else a plain colored card
 function makePoster(game) {
     var poster = document.createElement("div");
     poster.className = "dash__poster";
@@ -251,7 +211,7 @@ function makePoster(game) {
     return poster;
 }
 
-// plays a video, and loads it the first time
+// Videos load the first time they are played
 function startVideo(video) {
     if (!video.dataset.started) {
         var source = video.querySelector("source");
@@ -268,11 +228,9 @@ function showGameCards() {
     var grid = document.getElementById("gameGrid");
     if (!grid) return;
 
-    // People who asked their device for less motion get the picture or colored card, not moving videos
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // A video only loads when its card is on screen, plays while it is visible and pauses when you
-    // scroll away. This keeps the page smooth, because only a few videos play at the same time.
+    // Play a video only while its card is on screen, so the page stays smooth
     var watcher = null;
     if ("IntersectionObserver" in window) {
         watcher = new IntersectionObserver(function (entries) {
@@ -303,7 +261,6 @@ function showGameCards() {
             if (game.image) video.poster = game.image;
             source.type = "video/mp4";
 
-            // the video file is missing or broken: show the picture or the colored card instead
             source.addEventListener("error", function () {
                 console.warn("Could not load the video " + game.video + ". Showing the picture or colored card instead.");
                 if (video.parentNode === card) card.replaceChild(makePoster(game), video);
@@ -334,4 +291,7 @@ function showGameCards() {
     });
 }
 
+ready.then(showHome);
+ready.then(applySiteSettings);
+ready.then(showAdminLink);
 showGameCards();

@@ -1,18 +1,3 @@
-Security.requireLogin('account.html');
-
-// ---------- helpers ----------
-function sessionTime(b) {
-    const parts = b.date.split('-').map(Number);
-    return new Date(parts[0], parts[1] - 1, parts[2], b.hour);
-}
-
-function trainerName(id) {
-    const all = Object.values(TRAINERS).flatMap(game => Object.values(game)).flat();
-    const found = all.find(t => t.id === id);
-    return found ? found.name : 'Trainer';
-}
-
-// ---------- profile ----------
 Security.getSession().then(session => {
     if (!session) return;
 
@@ -33,9 +18,8 @@ document.getElementById('acctLogout').addEventListener('click', async () => {
     location.replace('index.html');
 });
 
-// ---------- sessions ----------
 function makeItem(b, canCancel) {
-    const game = (typeof GAME_NAMES !== 'undefined' && GAME_NAMES[b.game]) || b.game || 'Valorant';
+    const game = GAME_NAMES[b.game] || b.game || 'Valorant';
     const li = document.createElement('li');
     li.innerHTML = '<div><b>' + game + ' ' + b.skill + ' with ' + trainerName(b.trainer) + '</b>' +
         '<small>' + formatDate(b.date) + ' at ' + formatTime(b.hour) + '</small></div>';
@@ -56,9 +40,9 @@ function makeItem(b, canCancel) {
 
 async function renderSessions() {
     const now = new Date();
-    const all = (await loadBookings()).sort((a, b) => sessionTime(a) - sessionTime(b));
-    const upcoming = all.filter(b => sessionTime(b) > now);
-    const past = all.filter(b => sessionTime(b) <= now).reverse();
+    const all = (await loadBookings()).sort((a, b) => bookingTime(a) - bookingTime(b));
+    const upcoming = all.filter(b => bookingTime(b) > now);
+    const past = all.filter(b => bookingTime(b) <= now).reverse();
 
     document.getElementById('statTotal').textContent = all.length;
     document.getElementById('statUpcoming').textContent = upcoming.length;

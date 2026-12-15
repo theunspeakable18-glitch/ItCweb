@@ -1,5 +1,5 @@
-// game-page.js - builds a game's training page (skill tabs, booking boxes and previews of the other games)
-// from games.js. The page only needs <body data-game="Valorant"> (the game's key in games.js).
+// Builds a game's training page (skill tabs, booking boxes, previews of other games) from games.js.
+// The page only needs <body data-game="Valorant"> (the game's key in games.js).
 (function () {
     var key = document.body.dataset.game;
     var game = null;
@@ -17,7 +17,6 @@
 
     document.title = game.name + " training";
 
-    // show one skill and hide the others
     function show(index) {
         var skillTabs = tabs.querySelectorAll("[data-skill-tab]");
         Array.prototype.forEach.call(skillTabs, function (tab, i) {
@@ -29,7 +28,6 @@
     }
 
     game.skills.forEach(function (skill, index) {
-        // the tab in the side menu
         var tab = document.createElement("li");
         tab.textContent = skill.name;
         tab.tabIndex = 0;
@@ -43,7 +41,7 @@
         });
         tabs.appendChild(tab);
 
-        // the page for that skill: title, text and the booking box (booking.js fills it in)
+        // booking.js fills in the .booking box
         var panel = document.createElement("div");
         var title = document.createElement("h1");
         var text = document.createElement("p");
@@ -64,10 +62,8 @@
 
     show(0);
 
-    // ---------- previews of the other games ----------
     var others = GAMES.filter(function (g) { return g.key !== game.key; });
 
-    // one small card: a colored square with the short name, the game name, and some of its skills
     function makePreview(other) {
         var link = document.createElement("a");
         var thumb = document.createElement("div");
@@ -99,7 +95,7 @@
 
     if (others.length === 0) return;
 
-    // in the side menu (computers): under the skills
+    // side menu (computers)
     var label = document.createElement("li");
     label.className = "is__label";
     label.textContent = "Other games";
@@ -112,7 +108,7 @@
         tabs.appendChild(item);
     });
 
-    // under the page (phones, where the side menu becomes a tab bar)
+    // strip under the page (phones, where the side menu becomes a tab bar)
     var section = document.querySelector(".itemselection");
     var strip = document.createElement("div");
     var heading = document.createElement("h2");

@@ -1,4 +1,10 @@
+-- GitGud: more games, skills and coaches.
+-- Supabase -> SQL Editor -> New query -> paste ALL of this -> Run.
+-- Run it AFTER admin-setup-all.sql. It is safe to run more than once.
+-- When it works, the last line shows:  71 coach prices are set up
 
+-- 1. Bookings can now be for any game key (letters and digits, 2-12 characters).
+--    This finds and replaces the old "only Valorant, CS2 or LoL" rule.
 do $$
 declare
   c record;
@@ -17,6 +23,8 @@ $$;
 alter table public.bookings add constraint bookings_game_check
   check (game ~ '^[A-Za-z0-9]{2,12}$');
 
+-- 2. The database learns the price of every coach (prices you already set are kept).
+--    The activity-log trigger is switched off for this, so the log is not flooded.
 alter table public.trainer_prices disable trigger user;
 
 insert into public.trainer_prices (trainer_id, price) values

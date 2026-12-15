@@ -1,7 +1,4 @@
-// admin.js - admin page: overview, bookings, users, coaches and site settings
-// Only accounts with role = 'admin' can use these tools.
-// This page also sends everyone else back to the home page, but that is only to be tidy.
-// The database rules and admin functions (admin-setup.sql and admin-setup-2.sql) do the real protecting.
+// Admin page. Redirecting non-admins is only for tidiness: the database admin functions do the real protecting.
 
 var DEFAULT_BANNER = "Pick a game, choose a skill and book a session with a trainer.";
 var DEFAULT_IMAGE = "images/pic.svg";
@@ -19,29 +16,13 @@ var textFields = {
 var allBookings = [];
 var allUsers = [];
 var myId = "";
-var coachInputs = [];   // one { id, price, active } for every coach
+var coachInputs = [];
 
-// ---------- small helpers ----------
 function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
     if (text !== undefined) node.textContent = text;
     return node;
-}
-
-function bookingTime(b) {
-    var parts = b.date.split("-").map(Number);
-    return new Date(parts[0], parts[1] - 1, parts[2], b.hour);
-}
-
-function findTrainer(id) {
-    var all = Object.values(TRAINERS).flatMap(function (game) { return Object.values(game); }).flat();
-    return all.find(function (t) { return t.id === id; });
-}
-
-function trainerName(id) {
-    var found = findTrainer(id);
-    return found ? found.name : "Trainer";
 }
 
 // ---------- tabs ----------
@@ -87,7 +68,7 @@ function makeBookingRow(b, now) {
     info.appendChild(el("small", "", "Booked by " + (b.username || "unknown") + (trainer ? ", " + formatPrice(trainer.price) : "")));
     row.appendChild(info);
 
-    // only sessions that have not started can be moved or cancelled
+    // sessions that already started cannot be moved or cancelled
     if (bookingTime(b) > now) {
         var cancel = el("button", "admin__danger", "Cancel");
         cancel.type = "button";
@@ -130,7 +111,7 @@ function showBookings() {
         return true;
     });
 
-    // upcoming: soonest first. Everything else: newest first.
+    // upcoming: soonest first, everything else: newest first
     shown.sort(function (a, b) {
         return which === "upcoming" ? bookingTime(a) - bookingTime(b) : bookingTime(b) - bookingTime(a);
     });
@@ -216,7 +197,7 @@ function showUsers() {
 
 userSearch.addEventListener("input", showUsers);
 
-// ---------- coaches: price and on/off ----------
+// ---------- coaches ----------
 var coachList = document.getElementById("coachList");
 var priceMessage = document.getElementById("priceMessage");
 
@@ -285,7 +266,7 @@ document.getElementById("savePrices").addEventListener("click", function () {
     });
 });
 
-// ---------- site: text, announcement and contact details ----------
+// ---------- site text ----------
 var siteMessage = document.getElementById("siteMessage");
 
 function showSite() {
@@ -333,12 +314,11 @@ document.getElementById("saveSite").addEventListener("click", function () {
     });
 });
 
-// ---------- site: banner picture ----------
+// ---------- banner picture ----------
 var imageFile = document.getElementById("imageFile");
 var imagePreview = document.getElementById("imagePreview");
 var imageMessage = document.getElementById("imageMessage");
 
-// show the chosen picture before uploading
 imageFile.addEventListener("change", function () {
     if (imageFile.files[0]) imagePreview.src = URL.createObjectURL(imageFile.files[0]);
 });
@@ -386,7 +366,7 @@ document.getElementById("resetImage").addEventListener("click", function () {
     });
 });
 
-// ---------- load the lists, then start ----------
+// ---------- start ----------
 function loadLists() {
     return Promise.all([
         Security.client.rpc("admin_list_bookings"),
@@ -407,12 +387,10 @@ function loadLists() {
         showBookings();
         showUsers();
 
-        // transactions, the add-booking form and the activity log (admin-money.js)
         if (window.loadMoney) loadMoney();
     });
 }
 
-// only admins get to see the page
 ready.then(function () {
     if (!Security.client) {
         location.replace("home.html");

@@ -1,7 +1,5 @@
-// hide-page.js - hides a page until its own script decides the visitor may see it (used by admin.html).
-// It also refuses to be shown inside a frame on another website.
-// If the page is still hidden after 12 seconds, it shows a message (and the error, if there was one)
-// instead of leaving a blank page.
+// Hides the page until its own script (admin.js) decides the visitor may see it.
+// If the page is still hidden after 12 seconds, show an error instead of a blank page.
 (function () {
     if (window.top !== window.self) {
         document.documentElement.style.display = "none";

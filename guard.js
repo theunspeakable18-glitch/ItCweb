@@ -1,10 +1,7 @@
-// guard.js - put this on every page that needs a login (after security.js, and after config.js if the page has it).
-// It hides the page, checks the login, and sends logged-out visitors to index.html.
-// If security.js did not load, the visitor is sent away too, so a page is never left open by mistake.
-// If the page is still hidden after 12 seconds, it shows a message (and the error, if there was one)
-// instead of leaving a blank page.
+// Hides the page, checks the login, and sends logged-out visitors to index.html.
+// Load after security.js. If the page is still hidden after 12 seconds, show an error instead of a blank page.
 (function () {
-    // do not let other websites show this page inside a frame
+    // refuse to be shown inside a frame on another site
     if (window.top !== window.self) {
         document.documentElement.style.display = "none";
     }

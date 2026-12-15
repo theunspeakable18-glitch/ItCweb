@@ -101,7 +101,7 @@ textarea,
 
 .button1:hover {
     background-color: #ffffff;
-    color: #ff8177; 
+    color: #ff8177;
     border: 2px solid #ff8177;
     transition: all 0.3s ease-in-out;
 }
@@ -416,8 +416,6 @@ textarea,
     }
 }
 
-/* home section */
-
 .sec {
     background-color: #161616;
 }
@@ -502,8 +500,8 @@ textarea,
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;         
-    z-index: 0;               
+    object-fit: cover;
+    z-index: 0;
 }
 
 .sec__box::after {
@@ -513,9 +511,9 @@ textarea,
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.6); 
-    backdrop-filter: blur(1.5px); 
-    z-index: 0;                  
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(1.5px);
+    z-index: 0;
 }
 
 .bg-video {
@@ -524,10 +522,10 @@ textarea,
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;      
+    object-fit: cover;
     z-index: 3;
     opacity: 0.5;
-    
+
 }
 
 .button2 {
@@ -571,7 +569,7 @@ textarea,
 }
 
 @media screen and (max-width: 768px) {
-    
+
     .sec__container{
         display: grid;
         grid-template-columns: auto;
@@ -696,7 +694,7 @@ textarea,
 }
 
 @media screen and (max-width: 1120px) {
-    
+
     .third__container{
         display: grid;
         grid-template-columns: auto;
@@ -768,7 +766,6 @@ textarea,
     border-bottom: 1px solid #2a2a2a;
 }
 
-/* Left */
 .frth__logo {
     display: inline-block;
     font-size: 2rem;
@@ -784,7 +781,6 @@ textarea,
     color: #b9b9b9;
 }
 
-/* Middle */
 .frth__menu {
     list-style: none;
     display: grid;
@@ -796,7 +792,6 @@ textarea,
     color: #ffffff;
 }
 
-/* Right */
 .frth__socials {
     list-style: none;
     display: flex;
@@ -822,7 +817,6 @@ textarea,
     object-fit: contain;
 }
 
-/* Phones: stack the three parts */
 @media (max-width: 720px) {
     .frth__container {
         padding: 0 20px;
@@ -832,8 +826,6 @@ textarea,
         flex-direction: column;
     }
 }
-
-/* Login and Signup page*/
 
 .sign {
     background-color: #161616;
@@ -970,8 +962,6 @@ textarea,
     text-decoration: underline
 }
 
-/* val, lol, cs2*/
-
 [data-tab-content] {
     display: none;
 }
@@ -986,7 +976,6 @@ textarea,
     min-height: calc(100vh - 82px);
 }
 
-/* Sidebar */
 .is__menu {
     display: flex;
     flex-direction: column;
@@ -1200,8 +1189,6 @@ textarea,
     background-color: #2a2a2a;
 }
 
-/* account page */
-
 .acct {
     background-color: #161616;
     color: #ffffff;
@@ -1221,7 +1208,6 @@ textarea,
     margin: 36px 0 14px;
 }
 
-/* Profile */
 .acct__profile {
     display: flex;
     align-items: center;
@@ -1279,7 +1265,6 @@ textarea,
     border-color: #ff8177;
 }
 
-/* Stats */
 .acct__stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1305,7 +1290,6 @@ textarea,
     font-size: 0.9rem;
 }
 
-/* Session lists */
 .acct__list {
     list-style: none;
     display: grid;
@@ -1364,8 +1348,6 @@ textarea,
     }
 }
 
-/* about us page */
-
 .about {
     background-color: #161616;
     color: #ffffff;
@@ -1403,7 +1385,6 @@ textarea,
     font-size: 1.2rem;
 }
 
-/* How it works */
 .about__steps {
     list-style: none;
     counter-reset: step;
@@ -1446,7 +1427,6 @@ textarea,
     color: #b9b9b9;
 }
 
-/* Games */
 .about__games {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1478,7 +1458,6 @@ textarea,
     text-decoration: underline;
 }
 
-/* Team */
 .about__team {
     list-style: none;
     display: grid;
@@ -1531,18 +1510,11 @@ textarea,
     }
 }
 
-/* ==========================================================================
-   MOBILE FIXES
-   Paste this at the very BOTTOM of istyles.css (below everything else).
-   It only changes phones and small tablets. Desktop looks exactly the same.
-   ========================================================================== */
-
 html {
     -webkit-text-size-adjust: 100%;   /* stop phones from enlarging text on their own */
     text-size-adjust: 100%;
 }
 
-/* ---------- Navbar: a menu button that is easy to tap, and a menu that always fits ---------- */
 @media (max-width: 960px) {
     #mobile-menu {
         display: flex;
@@ -1583,7 +1555,6 @@ html {
     }
 }
 
-/* ---------- Home: the three game cards wrap instead of running off the screen ---------- */
 @media (max-width: 1340px) {
     .sec__container {
         height: auto;
@@ -1596,7 +1567,6 @@ html {
     }
 }
 
-/* ---------- Home: picture and text block ---------- */
 @media (max-width: 1120px) {
     .third__container {
         height: auto;
@@ -1614,10 +1584,8 @@ html {
     }
 }
 
-/* ---------- Phones and small tablets ---------- */
 @media (max-width: 768px) {
 
-    /* Hero (home and index) */
     .main__container {
         height: auto;
         min-height: calc(100vh - 82px);
@@ -1663,7 +1631,6 @@ html {
         margin: 0 auto;
     }
 
-    /* Game cards */
     .sec__container {
         padding: 0 20px 40px;
     }
@@ -1712,7 +1679,6 @@ html {
         font-size: 1.3rem;
     }
 
-    /* Picture and text block */
     .third__content {
         margin-bottom: 0;
     }
@@ -1731,7 +1697,6 @@ html {
         padding: 1.25rem 0;
     }
 
-    /* Footer / contact */
     .frth__itms {
         overflow-wrap: anywhere;
     }
@@ -1745,7 +1710,6 @@ html {
         height: 40px;
     }
 
-    /* Log in and sign up */
     .sign__container {
         height: auto;
         min-height: 100vh;
@@ -1798,8 +1762,6 @@ html {
         margin: 0 10px 0.5rem;
     }
 
-    /* Training pages (Valorant, League of Legends, Counter-Strike 2):
-       the skill list becomes a tab bar across the top */
     .is__container {
         flex-direction: column;
     }
@@ -1849,7 +1811,6 @@ html {
         line-height: 1.6;
     }
 
-    /* Booking */
     .booking {
         margin-top: 28px;
     }
@@ -1884,7 +1845,6 @@ html {
         gap: 8px;
     }
 
-    /* Account */
     .acct {
         padding: 24px 0 40px;
     }
@@ -1942,12 +1902,6 @@ html {
         margin-left: 100px;
     }
 }
-
-/* ==========================================================================
-   SCHEDULE TABS (home page)
-   Paste this at the very BOTTOM of istyles.css.
-   The pills, buttons and list reuse your existing .booking__ styles.
-   ========================================================================== */
 
 .sched__tabs {
     display: flex;
@@ -2017,12 +1971,6 @@ html {
     outline-offset: 2px;
 }
 
-/* ==========================================================================
-   HOME DASHBOARD
-   Paste this at the very BOTTOM of istyles.css.
-   Soft, dark colors: only a little coral (#ff8177) is used as an accent.
-   ========================================================================== */
-
 .dash {
     background-color: #161616;
     color: #ffffff;
@@ -2040,12 +1988,10 @@ html {
     padding: 16px 30px 40px;
 }
 
-/* sidebar is closed until the Menu button is pressed */
 .dash__container.menu-open {
     grid-template-columns: 210px minmax(0, 1fr) 320px;
 }
 
-/* menu button */
 .dash__top {
     width: 100%;
     max-width: 1500px;
@@ -2089,7 +2035,6 @@ html {
     margin: 24px 0 12px;
 }
 
-/* left menu */
 .dash__side {
     display: none;
     position: sticky;
@@ -2133,7 +2078,6 @@ html {
     color: #b9b9b9;
 }
 
-/* welcome banner */
 .dash__banner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 220px;
@@ -2168,7 +2112,6 @@ html {
     display: block;
 }
 
-/* two small stat boxes */
 .dash__stats {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2187,7 +2130,6 @@ html {
     margin: 4px 0;
 }
 
-/* game cards */
 .dash__games {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2226,7 +2168,6 @@ html {
     color: #b9b9b9;
 }
 
-/* right: schedule list */
 .dash__right .dash__title {
     margin-top: 0;
 }
@@ -2270,7 +2211,6 @@ html {
     text-align: right;
 }
 
-/* transactions */
 .dash__tx {
     display: grid;
     gap: 10px;
@@ -2300,14 +2240,12 @@ html {
     color: #ff8177;
 }
 
-/* smaller screens */
 @media (max-width: 1150px) {
     .dash__container,
     .dash__container.menu-open {
         grid-template-columns: minmax(0, 1fr) 300px;
     }
 
-    /* the open menu goes on top of the page instead of beside it */
     .dash__container.menu-open .dash__side {
         grid-column: 1 / -1;
         position: static;
@@ -2340,13 +2278,6 @@ html {
     }
 }
 
-/* ==========================================================================
-   SCHEDULE PAGE
-   Save this file next to your pages. schedule.html and home.html link to it,
-   so you do not need to paste it into istyles.css. It reuses .dash, .dash__card and your .booking__ styles.
-   ========================================================================== */
-
-/* link on the home page */
 .dash__more {
     display: inline-block;
     margin-top: 14px;
@@ -2358,7 +2289,6 @@ html {
     text-decoration: underline;
 }
 
-/* page heading */
 .plan__top {
     width: 100%;
     max-width: 1500px;
@@ -2386,7 +2316,6 @@ html {
     padding: 20px 30px 40px;
 }
 
-/* the week: one row for each day */
 .plan__week {
     display: grid;
     gap: 10px;
@@ -2462,7 +2391,6 @@ html {
     color: #b9b9b9;
 }
 
-/* add a session */
 .plan__add {
     position: sticky;
     top: 102px;
@@ -2494,7 +2422,6 @@ html {
     caret-color: auto;
 }
 
-/* smaller screens */
 @media (max-width: 1000px) {
     .plan__container {
         grid-template-columns: 1fr;
@@ -2528,11 +2455,6 @@ html {
         padding-top: 0;
     }
 }
-
-/* ==========================================================================
-   BOOKING CONFIRMATION WINDOW
-   Save this file next to your pages. val.html, lol.html and cs2.html link to it.
-   ========================================================================== */
 
 .confirm {
     position: fixed;
@@ -2620,12 +2542,6 @@ html {
     border-color: #555555;
 }
 
-/* ==========================================================================
-   ADMIN PAGE
-   Save this file next to your pages. admin.html links to it.
-   It reuses .dash, .dash__card and .plan__top from your other styles.
-   ========================================================================== */
-
 .admin__container {
     display: grid;
     gap: 20px;
@@ -2704,23 +2620,15 @@ html {
     }
 }
 
-/* ==========================================================================
-   LOG IN, SIGN UP AND RESET PAGES: extra elements
-   Save this file next to your pages. Login.html, signup.html and reset.html link to it.
-   Your look from istyles.css stays the same. This only adds the new bits.
-   ========================================================================== */
-
 .sign {
     position: relative;
 }
 
-/* more content means the page can grow taller than before */
 .sign__container {
     height: auto;
     min-height: 110vh;
 }
 
-/* back link in the top left corner */
 .auth__back {
     position: absolute;
     top: 20px;
@@ -2735,14 +2643,12 @@ html {
     text-decoration: underline;
 }
 
-/* line under the GitGud logo */
 .auth__tagline {
     margin-top: 0.25rem;
     text-align: center;
     color: #b9b9b9;
 }
 
-/* Show / Hide button inside the password box */
 .input__box--pw {
     position: relative;
 }
@@ -2776,7 +2682,6 @@ html {
     outline-offset: 3px;
 }
 
-/* small messages under the boxes */
 .auth__hint,
 .auth__caps,
 .auth__strength {
@@ -2801,7 +2706,6 @@ html {
     display: none;
 }
 
-/* password strength bar */
 .auth__meter {
     height: 6px;
     margin: 12px 25px 0;
@@ -2823,7 +2727,6 @@ html {
 .auth__bar--3 { width: 75%; background-color: #e0b341; }
 .auth__bar--4 { width: 100%; background-color: #4dff88; }
 
-/* password checklist */
 .auth__rules {
     list-style: none;
     display: grid;
@@ -2847,7 +2750,6 @@ html {
     content: "\2713";
 }
 
-/* buttons */
 .sign__btn {
     cursor: pointer;
 }
@@ -2861,7 +2763,6 @@ html {
     cursor: not-allowed;
 }
 
-/* Back to home button inside the card */
 .auth__homebtn {
     display: block;
     width: 90%;
@@ -2884,23 +2785,15 @@ html {
     outline-offset: 3px;
 }
 
-/* ==========================================================================
-   LOG IN, SIGN UP AND RESET PAGES: extra elements
-   Save this file next to your pages. Login.html, signup.html and reset.html link to it.
-   Your look from istyles.css stays the same. This only adds the new bits.
-   ========================================================================== */
-
 .sign {
     position: relative;
 }
 
-/* more content means the page can grow taller than before */
 .sign__container {
     height: auto;
     min-height: 110vh;
 }
 
-/* back link in the top left corner */
 .auth__back {
     position: absolute;
     top: 20px;
@@ -2915,7 +2808,6 @@ html {
     text-decoration: underline;
 }
 
-/* line under the GitGud logo */
 .auth__tagline {
     margin-top: 0.25rem;
     text-align: center;
@@ -2942,7 +2834,6 @@ html {
     color: #ffffff;
 }
 
-/* Show / Hide button inside the password box */
 .input__box--pw {
     position: relative;
 }
@@ -2976,7 +2867,6 @@ html {
     outline-offset: 3px;
 }
 
-/* small messages under the boxes */
 .auth__hint,
 .auth__caps,
 .auth__strength {
@@ -3001,7 +2891,6 @@ html {
     display: none;
 }
 
-/* password strength bar */
 .auth__meter {
     height: 6px;
     margin: 12px 25px 0;
@@ -3023,7 +2912,6 @@ html {
 .auth__bar--3 { width: 75%; background-color: #e0b341; }
 .auth__bar--4 { width: 100%; background-color: #4dff88; }
 
-/* password checklist */
 .auth__rules {
     list-style: none;
     display: grid;
@@ -3047,7 +2935,6 @@ html {
     content: "\2713";
 }
 
-/* buttons */
 .sign__btn {
     cursor: pointer;
 }
@@ -3061,23 +2948,15 @@ html {
     cursor: not-allowed;
 }
 
-/* ==========================================================================
-   LOG IN, SIGN UP AND RESET PAGES: extra elements
-   Save this file next to your pages. Login.html, signup.html and reset.html link to it.
-   Your look from istyles.css stays the same. This only adds the new bits.
-   ========================================================================== */
-
 .sign {
     position: relative;
 }
 
-/* more content means the page can grow taller than before */
 .sign__container {
     height: auto;
     min-height: 110vh;
 }
 
-/* back link in the top left corner */
 .auth__back {
     position: absolute;
     top: 20px;
@@ -3092,7 +2971,6 @@ html {
     text-decoration: underline;
 }
 
-/* line under the GitGud logo */
 .auth__tagline {
     margin-top: 0.25rem;
     text-align: center;
@@ -3119,7 +2997,6 @@ html {
     color: #ffffff;
 }
 
-/* Show / Hide button inside the password box */
 .input__box--pw {
     position: relative;
 }
@@ -3153,7 +3030,6 @@ html {
     outline-offset: 3px;
 }
 
-/* small messages under the boxes */
 .auth__hint,
 .auth__caps,
 .auth__strength {
@@ -3178,7 +3054,6 @@ html {
     display: none;
 }
 
-/* password strength bar */
 .auth__meter {
     height: 6px;
     margin: 12px 25px 0;
@@ -3200,7 +3075,6 @@ html {
 .auth__bar--3 { width: 75%; background-color: #e0b341; }
 .auth__bar--4 { width: 100%; background-color: #4dff88; }
 
-/* password checklist */
 .auth__rules {
     list-style: none;
     display: grid;
@@ -3224,7 +3098,6 @@ html {
     content: "\2713";
 }
 
-/* buttons */
 .sign__btn {
     cursor: pointer;
 }

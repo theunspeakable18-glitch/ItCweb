@@ -1,20 +1,13 @@
-// games.js - every game, skill and coach on the site. This is the ONE place to add or change them.
+// Every game, skill and coach on the site lives here. This is the ONE place to add or change them.
 //
-// Each game has: key (letters and digits, 2-12), name, short (2-4 letters for the small previews),
-// page (its training page), video (a short looping clip in the Video folder, or null),
-// image (a picture to show instead of, or while loading, the video; or null),
-// color (the card color when there is no video or picture) and a list of skills.
+// Game:  key (letters/digits, 2-12), name, short (2-4 letters for previews), page, video (clip path or null),
+//        image (picture or null), color (card color when there is no video or picture), skills
+// Skill: name (letters only, 2-20), text (paragraph on the training page), coaches
+// Coach: id (2-6 lowercase letters/digits, unique), name, role, bio, price (pesos per session),
+//        days (0 = Sunday ... 6 = Saturday), from/to (24-hour clock)
 //
-// The clip for each game must be named exactly as its video line says. Until the file exists,
-// the card shows its picture or its color, so nothing looks broken.
-// Each skill has: name (letters only, 2-20), text (the paragraph on the training page) and its coaches.
-// Each coach has: id (2-6 lowercase letters or digits, never used twice), name, role, bio,
-// price (pesos, per session), days (0 = Sunday ... 6 = Saturday) and from/to (hours, 24-hour clock).
-//
-// To ADD A COACH or SKILL: add it below, upload this file, then open Admin -> Coaches and press Save
-// so the database learns the new coach's price.
-// To ADD A GAME: add it below, copy val.html to a new page (change data-game and the file name),
-// then open Admin -> Coaches and press Save.
+// New coach or skill: add it below, upload this file, then Admin -> Coaches -> Save so the database learns the price.
+// New game: add it below, copy val.html to a new page (change data-game and the file name), then Admin -> Coaches -> Save.
 
 var GAMES = [
     {

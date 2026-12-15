@@ -1,4 +1,5 @@
-// admin-money.js - admin page: transactions, moving and adding bookings, and the activity log
+// Admin page: transactions, moving and adding bookings, and the activity log.
+// Load after admin.js and booking.js. The database checks admin rights itself (admin-setup-3.sql).
 
 (function () {
 
@@ -10,7 +11,6 @@
     var txSummary = document.getElementById("txSummary");
     var txMessage = document.getElementById("txMessage");
 
-    // ---------- helpers ----------
     function sessionStart(t) {
         var parts = t.session_date.split("-").map(Number);
         return new Date(parts[0], parts[1] - 1, parts[2], t.session_hour);
@@ -132,7 +132,7 @@
         money.appendChild(el("small", t.status === "cancelled" ? "admin__bad" : "", statusWord(t, now)));
         right.appendChild(money);
 
-        // a cancelled transaction is a closed record, so it has no Edit button
+        // cancelled transactions are closed records: no Edit button
         if (t.status !== "cancelled") {
             var edit = el("button", "admin__action", "Edit");
             edit.type = "button";
@@ -173,10 +173,10 @@
     txFilter.addEventListener("change", showTransactionList);
     txSearch.addEventListener("input", showTransactionList);
 
-    // ---------- download as a spreadsheet (CSV) ----------
+    // ---------- CSV download ----------
     function csvCell(value) {
         var text = String(value === null || value === undefined ? "" : value);
-        // a cell that starts with = + - or @ could run as a formula in a spreadsheet, so defuse it
+        // a leading = + - or @ could run as a spreadsheet formula, so defuse it
         if (/^[=+\-@]/.test(text)) text = "'" + text;
         return '"' + text.replace(/"/g, '""') + '"';
     }
@@ -204,7 +204,7 @@
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     });
 
-    // ---------- move a booking to another day, time or coach ----------
+    // ---------- move a booking ----------
     window.openReschedule = function (b, row) {
         var existing = row.querySelector(".admin__editor");
         if (existing) {
@@ -222,7 +222,6 @@
         var hour = hourSelect(b.hour);
         hour.setAttribute("aria-label", "Time");
 
-        // only coaches for the same game and skill
         var coach = el("select", "admin__select");
         var coaches = (TRAINERS[b.game] && TRAINERS[b.game][b.skill]) || [];
         coaches.forEach(function (t) {
@@ -299,7 +298,6 @@
     }
 
     function fillAddForm() {
-        // the people
         var chosen = addUser.value;
         addUser.innerHTML = "";
         allUsers.forEach(function (u) {
@@ -314,7 +312,6 @@
         }
         if (chosen) addUser.value = chosen;
 
-        // the games, skills and coaches (built once)
         if (addGame.options.length === 0) {
             Object.keys(TRAINERS).forEach(function (game) {
                 var option = el("option", "", GAME_NAMES[game] || game);
@@ -369,7 +366,7 @@
         });
     });
 
-    // ---------- recent admin activity ----------
+    // ---------- activity log ----------
     function showLog(rows) {
         var box = document.getElementById("logList");
         box.innerHTML = "";
@@ -390,6 +387,7 @@
         });
     }
 
+    // ---------- load ----------
     function loadMoney() {
         fillAddForm();
 
@@ -406,6 +404,7 @@
             allTransactions = results[0].data || [];
             showTransactionList();
 
+            // the overview total counts confirmed transactions at their booked price
             var total = 0;
             allTransactions.forEach(function (t) {
                 if (t.status === "confirmed") total += t.amount;
@@ -418,7 +417,7 @@
 
     window.loadMoney = loadMoney;
 
-    // fill the add-booking boxes right away (the users arrive a moment later)
+    // users arrive a moment later, so fill the form now and again after loadMoney
     fillAddForm();
 
 })();

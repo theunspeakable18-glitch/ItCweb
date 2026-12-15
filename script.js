@@ -1,5 +1,4 @@
-/* script.js - login page */
-Security.redirectIfLoggedIn();   // already logged in? go straight to home.html
+Security.redirectIfLoggedIn();
 
 const form = document.getElementById("loginForm");
 const emailInput = document.getElementById("email");
@@ -36,7 +35,6 @@ form.addEventListener("submit", async (e) => {
   }
 });
 
-// Forgot Password: sends a reset link to the email typed in the box
 document.getElementById("forgotLink").addEventListener("click", async (e) => {
   e.preventDefault();
 

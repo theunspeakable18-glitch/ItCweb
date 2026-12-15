@@ -1,13 +1,10 @@
-// auth-ui.js - small helpers for the log in, sign up and reset pages
-// (wrapped in a function so its names never clash with the page scripts)
+// Helpers for the log in, sign up and reset pages: show/hide password, caps lock warning, hints, strength bar
 (function () {
-
-    // do not let other websites show this page inside a frame
+    // refuse to be shown inside a frame on another site
     if (window.top !== window.self) {
         document.documentElement.style.display = "none";
     }
 
-    // ----- Show / Hide buttons next to password boxes -----
     document.querySelectorAll(".auth__eye").forEach(function (button) {
         button.addEventListener("click", function () {
             var input = document.getElementById(button.dataset.target);
@@ -18,7 +15,6 @@
         });
     });
 
-    // ----- Caps Lock warning -----
     var capsWarning = document.querySelector(".auth__caps");
 
     document.querySelectorAll(".auth__pw").forEach(function (input) {
@@ -34,7 +30,6 @@
         });
     });
 
-    // ----- Username hint (sign up page) -----
     var usernameInput = document.getElementById("username");
     var usernameHint = document.getElementById("usernameHint");
 
@@ -51,7 +46,6 @@
         });
     }
 
-    // ----- Password checklist and strength bar (sign up and reset pages) -----
     var passwordInput = document.getElementById("password");
     var confirmInput = document.getElementById("confirmPassword");
     var bar = document.getElementById("pwBar");
@@ -101,11 +95,10 @@
         if (confirmInput) confirmInput.addEventListener("input", checkMatch);
         checkPassword();
 
-        // lets the page scripts refresh the bar after they clear the boxes
+        // page scripts call this after clearing the boxes
         window.refreshPasswordHints = function () {
             checkPassword();
             checkMatch();
         };
     }
-
 })();

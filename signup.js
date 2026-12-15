@@ -1,5 +1,4 @@
-/* signup.js */
-Security.redirectIfLoggedIn();   // already logged in? go straight to home.html
+Security.redirectIfLoggedIn();
 
 const form = document.getElementById("loginForm");
 const submitBtn = document.getElementById("submitBtn");
@@ -23,7 +22,6 @@ form.addEventListener("submit", async (e) => {
   try {
     const result = await Security.register(username, email, password, remember);
 
-    // This email already has an account: send them to log in
     if (result.exists) {
       Security.showMessage(form, "That email already has an account. Taking you to log in...", false);
       setTimeout(() => Security.redirectToLogin(), 1500);

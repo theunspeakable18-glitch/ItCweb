@@ -1,49 +1,24 @@
-// myschedule.js - schedule page: your booked sessions for the next 8 days
-// Bookings come from booking.js (loaded from Supabase).
-// To book a new session, go to a game page. You can cancel a session here.
-
-// every game, built from games.js
-var gameInfo = {};
-GAMES.forEach(function (game) {
-    gameInfo[game.key] = { name: game.name, page: game.page };
-});
-
 var weekBox = document.getElementById("weekList");
 var totalText = document.getElementById("planTotal");
 
-// the date and time a booking starts
-function bookingTime(b) {
-    var parts = b.date.split("-").map(Number);
-    return new Date(parts[0], parts[1] - 1, parts[2], b.hour);
-}
-
-// find a trainer's name from the trainer id
-function trainerLabel(id) {
-    var all = Object.values(TRAINERS).flatMap(function (game) { return Object.values(game); }).flat();
-    var found = all.find(function (t) { return t.id === id; });
-    return found ? found.name : "Trainer";
-}
-
-// one booked session
 function makeSession(b, now) {
     var game = gameInfo[b.game];
 
     var item = document.createElement("div");
     item.className = "week__session";
 
-    // clicking the session opens its game page
     var link = document.createElement("a");
     link.className = "week__link";
     link.href = game.page;
     var title = document.createElement("b");
     var small = document.createElement("small");
     title.textContent = formatTime(b.hour) + " " + b.skill;
-    small.textContent = game.name + " with " + trainerLabel(b.trainer);
+    small.textContent = game.name + " with " + trainerName(b.trainer);
     link.appendChild(title);
     link.appendChild(small);
     item.appendChild(link);
 
-    // you can only cancel sessions that have not started yet
+    // sessions that already started cannot be cancelled
     if (bookingTime(b) > now) {
         var cancel = document.createElement("button");
         cancel.type = "button";
@@ -59,7 +34,6 @@ function makeSession(b, now) {
     return item;
 }
 
-// one row for a day
 function makeDay(day, index, sessionsForDay, now) {
     var row = document.createElement("div");
     row.className = "week__day dash__card" + (index === 0 ? " today" : "");
@@ -91,7 +65,7 @@ function makeDay(day, index, sessionsForDay, now) {
     return row;
 }
 
-// today and the next 7 days (the game pages let you book up to 7 days ahead)
+// Today plus the next 7 days (game pages let you book up to 7 days ahead)
 function showWeek() {
     loadBookings().then(function (all) {
         var now = new Date();

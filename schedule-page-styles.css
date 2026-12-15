@@ -1,10 +1,3 @@
-/* ==========================================================================
-   SCHEDULE PAGE
-   Save this file next to your pages. schedule.html and home.html link to it,
-   so you do not need to paste it into istyles.css. It reuses .dash, .dash__card and your .booking__ styles.
-   ========================================================================== */
-
-/* link on the home page */
 .dash__more {
     display: inline-block;
     margin-top: 14px;
@@ -16,7 +9,6 @@
     text-decoration: underline;
 }
 
-/* page heading */
 .plan__top {
     width: 100%;
     max-width: 1500px;
@@ -44,7 +36,6 @@
     padding: 20px 30px 40px;
 }
 
-/* the week: one row for each day */
 .plan__week {
     display: grid;
     gap: 10px;
@@ -120,7 +111,6 @@
     color: #b9b9b9;
 }
 
-/* add a session */
 .plan__add {
     position: sticky;
     top: 102px;
@@ -152,7 +142,6 @@
     caret-color: auto;
 }
 
-/* smaller screens */
 @media (max-width: 1000px) {
     .plan__container {
         grid-template-columns: 1fr;
@@ -187,7 +176,6 @@
     }
 }
 
-/* announcement bar from the admin (home page) */
 .notice {
     padding: 12px 30px;
     background-color: #242424;
@@ -200,7 +188,6 @@
     display: none;
 }
 
-/* game card without a video */
 .dash__poster {
     display: flex;
     justify-content: center;

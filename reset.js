@@ -1,9 +1,7 @@
-/* reset.js - choose a new password after clicking the link in the reset email */
-
 const form = document.getElementById("resetForm");
 const submitBtn = document.getElementById("submitBtn");
 
-// The email link logs the person in for a moment. Without that, the link is invalid or old.
+// The email link logs the person in for a moment. No session means the link is invalid or old.
 Security.getSession().then((session) => {
   if (!session) {
     Security.showMessage(form, "This link is invalid or has expired. Go to the log in page and press Forgot Password again.");

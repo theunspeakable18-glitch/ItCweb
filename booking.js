@@ -1,9 +1,11 @@
-// Coaches by game and skill, and the game names. Both are built from games.js.
+// Lookups built from games.js, shared by every page that loads this file
 const TRAINERS = {};
 const GAME_NAMES = {};
+const gameInfo = {};
 
 GAMES.forEach(game => {
     GAME_NAMES[game.key] = game.name;
+    gameInfo[game.key] = { name: game.name, page: game.page };
     TRAINERS[game.key] = {};
     game.skills.forEach(skill => {
         TRAINERS[game.key][skill.name] = skill.coaches;
@@ -12,15 +14,14 @@ GAMES.forEach(game => {
 
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-let bookings = [];     // every booked slot from the server
+// Every booked slot: mine (full details) plus other people's (trainer, date and hour only)
+let bookings = [];
 
-// ---------- talking to the database (Supabase) ----------
 async function refreshBookings() {
     try {
         const session = await Security.getSession();
         if (!session) throw new Error('not logged in');
 
-        // My own bookings (the database now only returns rows that belong to me)
         const { data, error } = await Security.client
             .from('bookings')
             .select('id, user_id, game, skill, trainer_id, date, hour');
@@ -36,7 +37,7 @@ async function refreshBookings() {
             mine: r.user_id === session.id
         }));
 
-        // Slots other people took: only the coach, date and hour (no names, no user ids)
+        // Other people's slots come from a database function that hides who booked them
         const { data: taken, error: takenError } = await Security.client.rpc('taken_slots');
         if (takenError) console.error('Could not load taken slots:', takenError);
 
@@ -54,21 +55,18 @@ async function refreshBookings() {
     }
 }
 
-// Only MY bookings (the account page uses this)
 async function loadBookings() {
     await refreshBookings();
     return bookings.filter(b => b.mine);
 }
 
 async function cancelBooking(id) {
-    // The database only lets you delete your own bookings
     await Security.client.from('bookings').delete().eq('id', id);
 }
 
-// Explains why a booking failed. The full technical error is also printed in the console (F12).
 function bookingErrorMessage(error) {
     if (error.code === '23505') return 'Sorry, that slot was just taken. Pick another time.';
-    if (error.code === 'P0001') return error.message;   // rules from supabase-setup.sql
+    if (error.code === 'P0001') return error.message;
     if (error.code === '42P01' || error.code === 'PGRST205') {
         return 'The bookings table does not exist yet. Run supabase-setup.sql in your Supabase SQL Editor.';
     }
@@ -78,7 +76,7 @@ function bookingErrorMessage(error) {
     return 'Could not save the booking (error ' + (error.code || 'unknown') + '). Press F12 and open the Console for details.';
 }
 
-// Prices the admin saved in the database replace the default prices written above
+// Prices the admin saved in the database replace the defaults in games.js
 async function loadPrices() {
     try {
         const { data, error } = await Security.client.from('trainer_prices').select('trainer_id, price, active');
@@ -101,10 +99,24 @@ async function loadPrices() {
     }
 }
 
-// Runs once: load the booked slots and the prices from the database
+// Pages wait on this before building anything
 const ready = refreshBookings().then(loadPrices);
 
 // ---------- helpers ----------
+function bookingTime(b) {
+    const parts = b.date.split('-').map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2], b.hour);
+}
+
+function findTrainer(id) {
+    return Object.values(TRAINERS).flatMap(game => Object.values(game)).flat().find(t => t.id === id);
+}
+
+function trainerName(id) {
+    const found = findTrainer(id);
+    return found ? found.name : 'Trainer';
+}
+
 function toDateString(d) {
     const month = String(d.getMonth() + 1).padStart(2, '0');
     const day = String(d.getDate()).padStart(2, '0');
@@ -134,12 +146,12 @@ function getOpenSlots(trainer, dateString) {
     const parts = dateString.split('-').map(Number);
     const day = new Date(parts[0], parts[1] - 1, parts[2]);
     const now = new Date();
+    const isToday = dateString === toDateString(now);
     const slots = [];
 
     if (!trainer.days.includes(day.getDay())) return slots;
 
     for (let h = trainer.from; h < trainer.to; h++) {
-        const isToday = toDateString(day) === toDateString(now);
         if (isToday && h <= now.getHours()) continue;
         if (!isTaken(trainer, dateString, h)) slots.push(h);
     }
@@ -147,12 +159,10 @@ function getOpenSlots(trainer, dateString) {
 }
 
 // ---------- the confirmation window ----------
-
 function confirmRow(label, value, extraClass) {
     return '<li' + (extraClass ? ' class="' + extraClass + '"' : '') + '><span>' + label + '</span><b>' + value + '</b></li>';
 }
 
-// the list of booking details (used before and after booking)
 function confirmRows(d) {
     return '<ul class="confirm__rows">' +
         confirmRow('Game', GAME_NAMES[d.game] || d.game) +
@@ -164,8 +174,7 @@ function confirmRows(d) {
     '</ul>';
 }
 
-// Shows the details and asks the player to confirm.
-// onConfirm saves the booking and returns an error (or nothing if it worked).
+// onConfirm saves the booking and returns an error, or nothing if it worked
 function showConfirm(details, onConfirm) {
     const overlay = document.createElement('div');
     overlay.className = 'confirm';
@@ -212,7 +221,6 @@ function showConfirm(details, onConfirm) {
             return;
         }
 
-        // it worked: show the confirmation
         box.innerHTML =
             '<h2>Booking confirmed</h2>' +
             '<p class="confirm__note">Your session is booked.</p>' +
@@ -357,7 +365,6 @@ function setupBooking(box) {
     bookBtn.addEventListener('click', () => {
         const details = { game: game, skill: skill, trainer: state.trainer, date: state.date, hour: state.time };
 
-        // the confirmation window runs this when the player presses Confirm
         showConfirm(details, async () => {
             const { error } = await Security.client.from('bookings').insert({
                 game: game,
@@ -380,5 +387,4 @@ function setupBooking(box) {
     renderAll();
 }
 
-// Wait for the server data, then build the boxes
 ready.then(() => document.querySelectorAll('.booking').forEach(setupBooking));
