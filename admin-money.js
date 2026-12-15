@@ -1,6 +1,4 @@
 // admin-money.js - admin page: transactions, moving and adding bookings, and the activity log
-// Load it after admin.js and booking.js. The database checks that you are an admin every time
-// (see admin-setup-3.sql), so this page only has to be tidy.
 
 (function () {
 
@@ -39,7 +37,6 @@
         return select;
     }
 
-    // a small label above a box, so you can see what it is for
     function field(labelText, control) {
         var wrap = el("label", "admin__field");
         wrap.appendChild(el("span", "", labelText));
@@ -393,7 +390,6 @@
         });
     }
 
-    // ---------- load everything this file needs ----------
     function loadMoney() {
         fillAddForm();
 
@@ -410,7 +406,6 @@
             allTransactions = results[0].data || [];
             showTransactionList();
 
-            // the overview total counts confirmed transactions at the price they were booked for
             var total = 0;
             allTransactions.forEach(function (t) {
                 if (t.status === "confirmed") total += t.amount;
